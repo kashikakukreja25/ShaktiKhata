@@ -1,0 +1,144 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background:
+        radial-gradient(circle at 15% 20%, #593477 0%, transparent 35%),
+        radial-gradient(circle at 85% 80%, #713e83 0%, transparent 35%),
+        #100b1c;
+    color: #fff;
+    display: grid;
+    place-items: center;
+    padding: 25px;
+}
+
+.auth-container {
+    width: 100%;
+    max-width: 440px;
+    text-align: center;
+}
+
+.brand {
+    margin-bottom: 30px;
+}
+
+.brand h1 {
+    font-size: 32px;
+    font-weight: 800;
+    color: #d8baff;
+    text-shadow: 0 0 25px #9b65d9;
+}
+
+.brand p {
+    color: #c6b3dc;
+    font-size: 13px;
+    margin-top: 9px;
+}
+
+.auth-card {
+    padding: 35px 30px;
+    border: 1px solid rgba(206, 169, 255, .3);
+    border-radius: 24px;
+    background: rgba(42, 27, 59, .82);
+    backdrop-filter: blur(20px);
+    box-shadow: 0 20px 70px rgba(0,0,0,.4),
+                0 0 30px rgba(170,110,240,.12);
+    text-align: left;
+}
+
+.auth-card h2 {
+    font-size: 26px;
+    color: #f6edff;
+}
+
+#formSubtitle {
+    color: #c7b5dc;
+    font-size: 13px;
+    margin: 9px 0 25px;
+}
+
+.field {
+    margin-bottom: 19px;
+}
+
+.field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #e7d8fa;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.field input {
+    width: 100%;
+    padding: 14px;
+    border-radius: 12px;
+    border: 1px solid #634d7c;
+    background: #191126;
+    color: #fff;
+    outline: none;
+    font-family: inherit;
+}
+
+.field input:focus {
+    border-color: #bd91f5;
+    box-shadow: 0 0 15px rgba(189,145,245,.2);
+}
+
+.field input::placeholder {
+    color: #9d8cac;
+}
+
+#submitBtn {
+    width: 100%;
+    padding: 15px;
+    border: 0;
+    border-radius: 13px;
+    background: linear-gradient(120deg,#c18aff,#7545cb);
+    color: white;
+    font-weight: 800;
+    font-size: 15px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+#submitBtn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(172,112,255,.4);
+}
+
+#message {
+    font-size: 13px;
+    margin-top: 16px;
+    line-height: 1.5;
+}
+
+.switch-text {
+    margin-top: 24px;
+    color: #c9b9dc;
+    font-size: 13px;
+    text-align: center;
+}
+
+#switchBtn {
+    background: none;
+    border: none;
+    color: #d5adff;
+    font-weight: 800;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.footer {
+    margin-top: 25px;
+    color: #9c8bac;
+    font-size: 11px;
+}
