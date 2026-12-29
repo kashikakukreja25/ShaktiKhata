@@ -1,489 +1,1260 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ShaktiKhata — Business Finance</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <title>ShaktiKhata — Business Finance</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-  <link rel="stylesheet" href="style.css">
-</head>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ShaktiKhata — Business Finance</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-</head>
-<script type="module">
-    import { supabase } from './supabase.js';
+    <link rel="stylesheet" href="style.css">
 
-    const { data, error } = await supabase.auth.getSession();
-
-    if (error || !data.session) {
-        window.location.replace('auth.html');
-    } else {
-        document.body.style.visibility = 'visible';
-    }
-
-    supabase.auth.onAuthStateChange((event, session) => {
-        if (!session) {
-            window.location.replace('auth.html');
+    <style>
+        body {
+            visibility: hidden;
         }
-    });
-</script>
+    </style>
+
+    <script type="module">
+        import { supabase } from './supabase.js';
+
+        const { data, error } = await supabase.auth.getSession();
+
+        if (error || !data.session) {
+            window.location.replace('auth.html');
+        } else {
+            document.body.style.visibility = 'visible';
+        }
+
+        supabase.auth.onAuthStateChange((event, session) => {
+            if (!session) {
+                window.location.replace('auth.html');
+            }
+        });
+    </script>
+</head>
+
 <body>
-  <style>
-    body {
-        visibility: hidden;
-    }
-  </style>
-  <div class="app-shell">
+
+<div class="app-shell">
+
+    <!-- SIDEBAR -->
     <aside class="sidebar" id="sidebar">
-      <a class="brand" href="#" aria-label="ShaktiKhata home">
-        <span class="brand-mark">श</span>
-        <span><strong>shakti<span>khata</span></strong><small>BUSINESS FINANCE</small></span>
-      </a>
 
-      <div class="workspace-label">WORKSPACE</div>
-      <nav class="main-nav" aria-label="Main navigation">
-        <button class="nav-link active" data-page="Dashboard"><span class="nav-icon">▦</span>Dashboard</button>
-        <button class="nav-link" data-page="Transactions"><span class="nav-icon">⇄</span>Transactions</button>
-        <button class="nav-link" data-page="Sales"><span class="nav-icon">↗</span>Sales</button>
-        <button class="nav-link" data-page="Expenses"><span class="nav-icon">↙</span>Expenses</button>
-        <button class="nav-link" data-page="Partners"><span class="nav-icon">♧</span>Partners</button>
-        <button class="nav-link" data-page="Reports"><span class="nav-icon">▤</span>Reports</button>
-      </nav>
+        <a class="brand" href="#" aria-label="ShaktiKhata home">
+            <span class="brand-mark">श</span>
+            <span>
+                <strong>shakti<span>khata</span></strong>
+                <small>BUSINESS FINANCE</small>
+            </span>
+        </a>
 
-      <div class="workspace-label tools-label">TOOLS</div>
-      <nav class="main-nav">
-        <button class="nav-link" data-page="AI Business Advisor"><span class="nav-icon">✧</span>AI Business Advisor <span class="new-tag">NEW</span></button>
-      </nav>
+        <div class="workspace-label">WORKSPACE</div>
 
-      <div class="sidebar-bottom">
-        <div class="help-card">
-          <div class="help-spark">✦</div>
-          <strong>Growing a business?</strong>
-          <p>Your numbers tell a story. Let's make it a success story.</p>
-          <button id="advisorBtn">Explore insights <span>→</span></button>
+        <nav class="main-nav" aria-label="Main navigation">
+
+            <button class="nav-link active" data-page="Dashboard">
+                <span class="nav-icon">▦</span>Dashboard
+            </button>
+
+            <button class="nav-link" data-page="Transactions">
+                <span class="nav-icon">⇄</span>Transactions
+            </button>
+
+            <button class="nav-link" data-page="Sales">
+                <span class="nav-icon">↗</span>Sales
+            </button>
+
+            <button class="nav-link" data-page="Expenses">
+                <span class="nav-icon">↙</span>Expenses
+            </button>
+
+            <button class="nav-link" data-page="Partners">
+                <span class="nav-icon">♧</span>Partners
+            </button>
+
+            <button class="nav-link" data-page="Reports">
+                <span class="nav-icon">▤</span>Reports
+            </button>
+
+        </nav>
+
+        <div class="workspace-label tools-label">TOOLS</div>
+
+        <nav class="main-nav">
+
+            <button class="nav-link" data-page="AI Business Advisor">
+                <span class="nav-icon">✧</span>
+                AI Business Advisor
+                <span class="new-tag">NEW</span>
+            </button>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="help-card">
+                <div class="help-spark">✦</div>
+                <strong>Growing a business?</strong>
+                <p>Your numbers tell a story. Let's make it a success story.</p>
+                <button id="advisorBtn">
+                    Explore insights <span>→</span>
+                </button>
+            </div>
+
+            <div class="profile">
+
+                <div class="avatar" id="profileAvatar">U</div>
+
+                <div>
+                    <strong id="profileName">Loading...</strong>
+                    <small id="profileBusiness">Loading workspace...</small>
+                </div>
+
+                <button class="profile-dots" id="logoutBtn" title="Logout">
+                    <span></span>
+                </button>
+
+            </div>
+
         </div>
-        <div class="profile">
-    <div class="avatar" id="profileAvatar">U</div>
-    <div>
-        <strong id="profileName">Loading...</strong>
-        <small id="profileBusiness">Loading workspace...</small>
-    </div>
-    <button class="profile-dots" id="logoutBtn" title="Logout">
-    <span>
-    </span>
-   </button>
-    </div>
-  </div>
+
     </aside>
 
+    <!-- MAIN CONTENT -->
     <main class="main-content">
-      <header class="topbar">
-        <button class="mobile-menu" id="menuBtn" aria-label="Toggle menu">☰</button>
-        <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbPage">Dashboard</strong></div>
-        <div class="top-actions">
-          <span class="today-label" id="todayLabel"></span>
-          <button class="icon-button" title="Notifications" aria-label="Notifications">♧<i></i></button>
-          <div class="top-avatar">KK</div>
+
+        <header class="topbar">
+
+            <button class="mobile-menu" id="menuBtn" aria-label="Toggle menu">
+                ☰
+            </button>
+
+            <div class="breadcrumb">
+                Workspace <span>/</span>
+                <strong id="breadcrumbPage">Dashboard</strong>
+            </div>
+
+            <div class="top-actions">
+                <span class="today-label" id="todayLabel"></span>
+                <button class="icon-button" title="Notifications" aria-label="Notifications">
+                    ♧<i></i>
+                </button>
+                <div class="top-avatar">KK</div>
+            </div>
+
+        </header>
+
+        <div class="page-container">
+
+            <!-- ================================= -->
+            <!-- DASHBOARD PAGE -->
+            <!-- ================================= -->
+
+            <section class="page-content page-section active" id="page-Dashboard">
+
+                <div class="welcome-row">
+
+                    <div>
+                        <div class="eyebrow">YOUR BUSINESS AT A GLANCE</div>
+                        <h1 id="pageTitle">Good morning! <span>✦</span></h1>
+                        <p class="subheading">
+                            Here's what's happening with your business today.
+                        </p>
+                    </div>
+
+                    <div class="welcome-actions">
+
+                        <select id="periodSelect" class="period-select" aria-label="Select reporting period">
+                            <option value="month">This month</option>
+                            <option value="week">Last 7 days</option>
+                            <option value="year">This year</option>
+                            <option value="all">All time</option>
+                        </select>
+
+                        <button id="addTransactionBtn" class="btn-premium btn-shine btn-bloom">
+                            + Add Transaction
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total investment</span>
+                            <span class="stat-icon lilac">₹</span>
+                        </div>
+                        <div class="stat-value" id="investmentValue">₹0</div>
+                        <div class="stat-foot">
+                            <span class="dot purple-dot"></span>
+                            Money put into your business
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total sales</span>
+                            <span class="stat-icon pink">↗</span>
+                        </div>
+                        <div class="stat-value income-amount" id="salesValue">₹0</div>
+                        <div class="stat-foot">
+                            <span class="trend positive">↑ Income</span>
+                            <span>from sales</span>
+                        </div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total expenses</span>
+                            <span class="stat-icon peach">↘</span>
+                        </div>
+                        <div class="stat-value expense-amount" id="expensesValue">₹0</div>
+                        <div class="stat-foot">
+                            <span class="trend negative">↓ Expenses</span>
+                            <span>Business running costs</span>
+                        </div>
+                    </article>
+
+                    <article class="stat-card profit-card profit">
+                        <div class="stat-top">
+                            <span>Net profit</span>
+                            <span class="stat-icon green">✧</span>
+                        </div>
+                        <div class="stat-value" id="profitValue">₹0</div>
+                        <div class="stat-foot">
+                            <span class="trend positive">✦ Your business earnings</span>
+                        </div>
+                    </article>
+
+                </div>
+
+                <div class="middle-grid">
+
+                    <section class="panel chart-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Financial overview</h2>
+                                <p>Track your sales and expenses over time</p>
+                            </div>
+
+                            <div class="chart-legend">
+                                <span><i class="legend-sales"></i>Sales</span>
+                                <span><i class="legend-expenses"></i>Expenses</span>
+                            </div>
+                        </div>
+
+                        <div class="chart-summary">
+                            <strong id="chartSales">₹0</strong>
+                            <span>total sales in selected period</span>
+                        </div>
+
+                        <div class="chart-wrap">
+
+                            <div class="y-labels">
+                                <span>₹ 15k</span>
+                                <span>₹ 10k</span>
+                                <span>₹ 5k</span>
+                                <span>₹ 0</span>
+                            </div>
+
+                            <svg id="financeChart" viewBox="0 0 680 220" preserveAspectRatio="none" role="img" aria-label="Sales and expenses chart">
+
+                                <defs>
+                                    <linearGradient id="salesFill" x1="0" y1="0" x2="0" y2="1">
+                                        <stop offset="0%" stop-color="#9b78d7" stop-opacity=".22"/>
+                                        <stop offset="100%" stop-color="#9b78d7" stop-opacity="0"/>
+                                    </linearGradient>
+                                </defs>
+
+                                <g class="grid-lines">
+                                    <line x1="0" y1="20" x2="680" y2="20"/>
+                                    <line x1="0" y1="78" x2="680" y2="78"/>
+                                    <line x1="0" y1="136" x2="680" y2="136"/>
+                                    <line x1="0" y1="194" x2="680" y2="194"/>
+                                </g>
+
+                                <path id="salesArea" class="sales-area" d=""/>
+                                <polyline id="salesLine" class="sales-line" points=""/>
+                                <polyline id="expensesLine" class="expenses-line" points=""/>
+                                <g id="chartDots"></g>
+
+                            </svg>
+
+                            <div class="x-labels" id="chartLabels">
+                                <span>Week 1</span>
+                                <span>Week 2</span>
+                                <span>Week 3</span>
+                                <span>Week 4</span>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <section class="panel breakdown-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Profit breakdown</h2>
+                                <p>Where your money stands</p>
+                            </div>
+                            <span class="round-icon">◉</span>
+                        </div>
+
+                        <div class="donut-area">
+                            <div class="donut" id="profitDonut">
+                                <div>
+                                    <strong id="donutProfit">₹0</strong>
+                                    <small>Net profit</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="breakdown-list">
+                            <div>
+                                <span><i class="key-dot sales-key"></i>Sales</span>
+                                <strong id="breakSales">₹0</strong>
+                            </div>
+                            <div>
+                                <span><i class="key-dot expense-key"></i>Expenses</span>
+                                <strong id="breakExpenses">₹0</strong>
+                            </div>
+                            <div>
+                                <span><i class="key-dot investment-key"></i>Investment</span>
+                                <strong id="breakInvestment">₹0</strong>
+                            </div>
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <div class="bottom-grid">
+
+                    <section class="panel transactions-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Recent transactions</h2>
+                                <p>Your latest business activity</p>
+                            </div>
+                            <button class="text-button" id="viewAllBtn">
+                                View all <span>→</span>
+                            </button>
+                        </div>
+
+                        <div class="table-scroll">
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>TRANSACTION</th>
+                                        <th>DATE</th>
+                                        <th>CATEGORY</th>
+                                        <th>AMOUNT</th>
+                                        <th>ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="transactionRows"></tbody>
+                            </table>
+
+                            <div class="empty-state" id="emptyState">
+                                No transactions yet. Add your first transaction to get started.
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <section class="panel partner-panel">
+
+                        <div class="panel-heading">
+                            <div>
+                                <h2>Partner profit share</h2>
+                                <p>Your partners and their selected profit shares</p>
+                            </div>
+                            <span class="round-icon">♧</span>
+                        </div>
+
+                        <div class="share-total">
+                            <span>Distributable profit</span>
+                            <strong id="shareTotal">₹0</strong>
+                        </div>
+
+                        <div id="dashboardPartnersList">
+                            <div class="empty-state">No partners added yet.</div>
+                        </div>
+
+                        <p class="share-note">
+                            Profit shares are calculated using the percentages set in Partners.
+                        </p>
+
+                    </section>
+
+                </div>
+
+                <footer class="footer-note">
+                    Made with <span>♥</span> for women building businesses.
+                    <strong>ShaktiKhata</strong> · Business dashboard
+                </footer>
+
+            </section>
+
+
+            <!-- ================================= -->
+            <!-- TRANSACTIONS PAGE -->
+            <!-- ================================= -->
+
+            <section class="page-section" id="page-Transactions" hidden>
+
+                <div class="welcome-row">
+                    <div>
+                        <div class="eyebrow">BUSINESS RECORDS</div>
+                        <h1>Transactions</h1>
+                        <p class="subheading">
+                            Manage all your business transactions in one place.
+                        </p>
+                    </div>
+
+                    <button id="transactionsAddBtn" class="btn-premium">
+                        + Add Transaction
+                    </button>
+                </div>
+
+                <div class="panel transactions-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>All Transactions</h2>
+                            <p>Your complete financial activity</p>
+                        </div>
+                    </div>
+
+                    <div class="table-scroll">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>TRANSACTION</th>
+                                    <th>DATE</th>
+                                    <th>CATEGORY</th>
+                                    <th>TYPE</th>
+                                    <th>AMOUNT</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allTransactionRows"></tbody>
+                        </table>
+
+                        <div class="empty-state" id="allTransactionsEmpty">
+                            No transactions yet. Add your first transaction!
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================= -->
+            <!-- SALES PAGE -->
+            <!-- ================================= -->
+
+            <section class="page-section" id="page-Sales" hidden>
+
+                <div class="welcome-row">
+                    <div>
+                        <div class="eyebrow">REVENUE OVERVIEW</div>
+                        <h1>Sales</h1>
+                        <p class="subheading">
+                            Track your business income and sales activity.
+                        </p>
+                    </div>
+
+                    <button id="salesAddBtn" class="btn-premium">
+                        + Add Sale
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Sales</span>
+                            <span class="stat-icon pink">↗</span>
+                        </div>
+                        <div class="stat-value income-amount" id="salesPageTotal">₹0</div>
+                        <div class="stat-foot">Total recorded income</div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Number of Sales</span>
+                            <span class="stat-icon lilac">#</span>
+                        </div>
+                        <div class="stat-value" id="salesPageCount">0</div>
+                        <div class="stat-foot">Recorded sales transactions</div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Average Sale</span>
+                            <span class="stat-icon peach">₹</span>
+                        </div>
+                        <div class="stat-value" id="salesPageAverage">₹0</div>
+                        <div class="stat-foot">Average amount per sale</div>
+                    </article>
+
+                </div>
+
+                <section class="panel transactions-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Sales History</h2>
+                            <p>All recorded sales transactions</p>
+                        </div>
+                    </div>
+
+                    <div class="table-scroll">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>SALE</th>
+                                    <th>DATE</th>
+                                    <th>CATEGORY</th>
+                                    <th>AMOUNT</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="salesRows"></tbody>
+                        </table>
+
+                        <div class="empty-state" id="salesEmpty">
+                            No sales recorded yet.
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- ================================= -->
+            <!-- PARTNERS PAGE -->
+            <!-- ================================= -->
+
+            <section class="page-section" id="page-Partners" hidden>
+
+                <div class="welcome-row">
+
+                    <div>
+                        <div class="eyebrow">BUSINESS TEAM</div>
+                        <h1>Partners</h1>
+                        <p class="subheading">
+                            Manage your business partners and profit sharing.
+                        </p>
+                    </div>
+
+                    <button id="addPartnerBtn" class="btn-premium">
+                        + Add Partner
+                    </button>
+
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Partners</span>
+                            <span class="stat-icon lilac">♧</span>
+                        </div>
+                        <div class="stat-value" id="partnersTotalCount">0</div>
+                        <div class="stat-foot">Registered business partners</div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Profit</span>
+                            <span class="stat-icon pink">₹</span>
+                        </div>
+                        <div class="stat-value" id="partnersTotalProfit">₹0</div>
+                        <div class="stat-foot">Calculated business profit</div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Distributed Share</span>
+                            <span class="stat-icon peach">%</span>
+                        </div>
+                        <div class="stat-value" id="partnersDistributedShare">0%</div>
+                        <div class="stat-foot">Combined partner share</div>
+                    </article>
+
+                </div>
+
+                <section class="panel transactions-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Your Business Partners</h2>
+                            <p>Partner details and profit-sharing arrangements</p>
+                        </div>
+                    </div>
+
+                    <div id="partnersList">
+                        <div class="empty-state" id="partnersEmpty">
+                            No partners added yet. Add your first partner!
+                        </div>
+                    </div>
+
+                </section>
+
+                <!-- PARTNER MODAL -->
+
+                <div class="modal-overlay" id="partnerModal" hidden>
+
+                    <div class="modal">
+
+                        <div class="modal-header">
+                            <h2 id="partnerModalTitle">Add New Partner</h2>
+                            <button type="button" id="closePartnerModal">×</button>
+                        </div>
+
+                        <form id="partnerForm">
+
+                            <label for="partnerName">Partner Name</label>
+                            <input
+                                type="text"
+                                id="partnerName"
+                                placeholder="Enter partner name"
+                                required
+                            >
+
+                            <label for="partnerContact">Contact</label>
+                            <input
+                                type="text"
+                                id="partnerContact"
+                                placeholder="Phone or email (optional)"
+                            >
+
+                            <label for="partnerPercentage">Profit Share (%)</label>
+                            <input
+                                type="number"
+                                id="partnerPercentage"
+                                min="0"
+                                max="100"
+                                step="0.01"
+                                placeholder="Enter percentage"
+                                required
+                            >
+
+                            <div class="modal-actions">
+                                <button type="button" id="cancelPartnerBtn">
+                                    Cancel
+                                </button>
+
+                                <button type="submit" class="btn-premium">
+                                    Save Partner
+                                </button>
+                            </div>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ================================= -->
+            <!-- EXPENSES PAGE -->
+            <!-- ================================= -->
+
+            <section class="page-section" id="page-Expenses" hidden>
+
+                <div class="welcome-row">
+                    <div>
+                        <div class="eyebrow">BUSINESS SPENDING</div>
+                        <h1>Expenses</h1>
+                        <p class="subheading">
+                            Track and manage your business expenses.
+                        </p>
+                    </div>
+
+                    <button id="expensesAddBtn" class="btn-premium">
+                        + Add Expense
+                    </button>
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Expenses</span>
+                            <span class="stat-icon pink">↘</span>
+                        </div>
+                        <div class="stat-value" id="expensesPageTotal">₹0</div>
+                        <div class="stat-foot">Total recorded spending</div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Number of Expenses</span>
+                            <span class="stat-icon lilac">#</span>
+                        </div>
+                        <div class="stat-value" id="expensesPageCount">0</div>
+                        <div class="stat-foot">Recorded expense transactions</div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Average Expense</span>
+                            <span class="stat-icon peach">₹</span>
+                        </div>
+                        <div class="stat-value" id="expensesPageAverage">₹0</div>
+                        <div class="stat-foot">Average amount per expense</div>
+                    </article>
+
+                </div>
+
+                <section class="panel transactions-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Expense History</h2>
+                            <p>All recorded business expenses</p>
+                        </div>
+                    </div>
+
+                    <div class="table-scroll">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>EXPENSE</th>
+                                    <th>DATE</th>
+                                    <th>CATEGORY</th>
+                                    <th>AMOUNT</th>
+                                    <th>ACTIONS</th>
+                                </tr>
+                            </thead>
+                            <tbody id="expensesRows"></tbody>
+                        </table>
+
+                        <div class="empty-state" id="expensesEmpty">
+                            No expenses recorded yet.
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+            <!-- ================================= -->
+            <!-- REPORTS PAGE -->
+            <!-- ================================= -->
+
+            <section class="page-section" id="page-Reports" hidden>
+
+                <div class="welcome-row">
+
+                    <div>
+                        <div class="eyebrow">BUSINESS ANALYTICS</div>
+                        <h1>Reports</h1>
+                        <p class="subheading">
+                            Understand your business performance with real financial data.
+                        </p>
+                    </div>
+
+                    <select id="reportsPeriod" class="period-select" aria-label="Select report period">
+                        <option value="month">This month</option>
+                        <option value="week">Last 7 days</option>
+                        <option value="year">This year</option>
+                        <option value="all">All time</option>
+                    </select>
+
+                </div>
+
+                <div class="stats-grid">
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Sales</span>
+                            <span class="stat-icon pink">↗</span>
+                        </div>
+                        <div class="stat-value" id="reportSales">₹0</div>
+                        <div class="stat-foot">Recorded business income</div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Expenses</span>
+                            <span class="stat-icon peach">↘</span>
+                        </div>
+                        <div class="stat-value" id="reportExpenses">₹0</div>
+                        <div class="stat-foot">Recorded business spending</div>
+                    </article>
+
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Investment</span>
+                            <span class="stat-icon lilac">₹</span>
+                        </div>
+                        <div class="stat-value" id="reportInvestment">₹0</div>
+                        <div class="stat-foot">Total business investment</div>
+                    </article>
+
+                    <article class="stat-card profit-card">
+                        <div class="stat-top">
+                            <span>Net Profit</span>
+                            <span class="stat-icon green">✧</span>
+                        </div>
+                        <div class="stat-value" id="reportProfit">₹0</div>
+                        <div class="stat-foot">Sales minus expenses</div>
+                    </article>
+
+                </div>
+
+                <section class="panel transactions-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Financial Summary</h2>
+                            <p>Your business performance for the selected period</p>
+                        </div>
+                    </div>
+
+                    <div class="breakdown-list">
+
+                        <div>
+                            <span>Number of sales</span>
+                            <strong id="reportSalesCount">0</strong>
+                        </div>
+
+                        <div>
+                            <span>Number of expenses</span>
+                            <strong id="reportExpenseCount">0</strong>
+                        </div>
+
+                        <div>
+                            <span>Number of investments</span>
+                            <strong id="reportInvestmentCount">0</strong>
+                        </div>
+
+                        <div>
+                            <span>Number of transactions</span>
+                            <strong id="reportTransactionCount">0</strong>
+                        </div>
+
+                    </div>
+
+                </section>
+
+                <section class="panel transactions-panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Transaction Report</h2>
+                            <p>Financial activity for the selected period</p>
+                        </div>
+                    </div>
+
+                    <div class="table-scroll">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>TRANSACTION</th>
+                                    <th>DATE</th>
+                                    <th>CATEGORY</th>
+                                    <th>TYPE</th>
+                                    <th>AMOUNT</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="reportTransactionRows"></tbody>
+
+                        </table>
+
+                        <div class="empty-state" id="reportEmpty">
+                            No transactions available for this period.
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </section>
+
+
+
+
+<!-- ================================= -->
+<!-- AI BUSINESS ADVISOR PAGE -->
+<!-- ================================= -->
+
+<section class="page-section" id="page-AI Business Advisor" hidden>
+
+    <div class="ai-header">
+        <div>
+            <div class="eyebrow">YOUR SMART BUSINESS COMPANION</div>
+            <h1>Good to see you, <span id="aiCustomerName">there</span> ✦</h1>
+            <p>Your business numbers, explained in a smarter way.</p>
         </div>
-      </header>
 
-      <div class="page-container">
+        <div class="ai-status-badge">
+            <span class="ai-status-dot"></span>
+            Business data connected
+        </div>
+    </div>
 
-  <section class="page-content page-section active" id="page-Dashboard">
-        <div class="welcome-row">
-          <div>
-            <div class="eyebrow">YOUR BUSINESS AT A GLANCE</div>
-            <h1 id="pageTitle">Good morning! <span>✦</span></h1>
-            <p class="subheading">Here's what's happening with your business today.</p>
-          </div>
-          <div class="welcome-actions">
-            <select id="periodSelect" class="period-select" aria-label="Select reporting period">
-              <option value="month">This month</option>
-              <option value="week">Last 7 days</option>
-              <option value="year">This year</option>
-              <option value="all">All time</option>
-            </select>
-            <button id="addTransactionBtn"
-        class="btn-premium btn-shine btn-bloom">
-    + Add Transaction
-</button>
-          </div>
+    <!-- AI HERO -->
+    <section class="ai-hero">
+        <div class="ai-hero-content">
+            <span class="ai-hero-label">SHAKTIKHATA INTELLIGENCE</span>
+            <h2>Your business.<br>One smarter perspective.</h2>
+            <p>
+                Explore your financial performance, understand your numbers
+                and discover useful ways to manage your business.
+            </p>
+            <button class="ai-quick-action" id="aiStartChat">
+                Ask your business advisor <span>→</span>
+            </button>
         </div>
 
-        
-<div class="stats-grid">
-
-    <!-- Total Investment -->
-    <article class="stat-card">
-        <div class="stat-top">
-            <span>Total investment</span>
-            <span class="stat-icon lilac">₹</span>
+        <div class="ai-robot" aria-label="ShaktiKhata robot assistant">
+            <div class="ai-robot-glow"></div>
+            <div class="ai-robot-orbit">✦</div>
+            <div class="ai-robot-face">🤖</div>
+            <div class="ai-robot-caption">YOUR AI COMPANION</div>
         </div>
-        <div class="stat-value" id="investmentValue">₹0</div>
-        <div class="stat-foot">
-            <span class="dot purple-dot"></span>
-            Money put into your business
-        </div>
-    </article>
+    </section>
 
-    <!-- Total Sales -->
-    <article class="stat-card">
-        <div class="stat-top">
+    <!-- FINANCIAL OVERVIEW -->
+    <div class="ai-section-heading">
+        <div>
+            <h2>Your financial overview</h2>
+            <p>Based on your recorded business transactions</p>
+        </div>
+        <span class="ai-live-label">LIVE DATA</span>
+    </div>
+
+    <div class="ai-stats-grid">
+
+        <article class="ai-stat-card">
             <span>Total sales</span>
-            <span class="stat-icon pink">↗</span>
-        </div>
-        <div class="stat-value income-amount" id="salesValue">
-            ₹0
-        </div>
-        <div class="stat-foot">
-            <span class="trend positive">↑ Income</span>
-            <span>from sales</span>
-        </div>
-    </article>
+            <strong id="aiSales">₹0</strong>
+            <small>Recorded business income</small>
+        </article>
 
-    <!-- Total Expenses -->
-    <article class="stat-card">
-        <div class="stat-top">
+        <article class="ai-stat-card">
             <span>Total expenses</span>
-            <span class="stat-icon peach">↘</span>
-        </div>
-        <div class="stat-value expense-amount" id="expensesValue">
-            ₹0
-        </div>
-        <div class="stat-foot">
-            <span class="trend negative">↓ Expenses</span>
-            <span>Business running costs</span>
-        </div>
-    </article>
+            <strong id="aiExpenses">₹0</strong>
+            <small>Recorded business spending</small>
+        </article>
 
-    <!-- Net Profit -->
-    <article class="stat-card profit-card profit">
-        <div class="stat-top">
+        <article class="ai-stat-card">
             <span>Net profit</span>
-            <span class="stat-icon green">✧</span>
+            <strong id="aiProfit">₹0</strong>
+            <small>Sales minus expenses</small>
+        </article>
+
+        <article class="ai-stat-card">
+            <span>Investment</span>
+            <strong id="aiInvestment">₹0</strong>
+            <small>Money invested in business</small>
+        </article>
+
+    </div>
+
+    <!-- CHARTS -->
+    <div class="ai-dashboard-grid">
+
+        <section class="ai-panel">
+            <div class="ai-panel-heading">
+                <div>
+                    <h2>Business performance</h2>
+                    <p>Sales and expenses over time</p>
+                </div>
+                <span>✧</span>
+            </div>
+
+            <div class="ai-chart-container" id="aiPerformanceChart">
+                <div class="ai-chart-empty" id="aiChartEmpty">
+                    Your financial chart will appear here once transactions
+                    are available.
+                </div>
+            </div>
+
+            <div class="ai-chart-legend">
+                <span><i class="legend-sales"></i> Sales</span>
+                <span><i class="legend-expenses"></i> Expenses</span>
+            </div>
+        </section>
+
+        <section class="ai-panel">
+            <div class="ai-panel-heading">
+                <div>
+                    <h2>Profit distribution</h2>
+                    <p>Your business and partner shares</p>
+                </div>
+                <span>◉</span>
+            </div>
+
+            <div class="ai-profit-summary">
+                <strong id="aiDistributionProfit">₹0</strong>
+                <span>Current net profit</span>
+            </div>
+
+            <div id="aiPartnerInsights">
+                <div class="ai-insight">
+                    <span class="ai-insight-icon">♧</span>
+                    <div>
+                        <strong>No partner data yet</strong>
+                        <p>Add partners to see their profit-sharing details.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- SMART INSIGHTS -->
+    <section class="ai-panel ai-insights-panel">
+        <div class="ai-panel-heading">
+            <div>
+                <h2>Smart business insights</h2>
+                <p>A snapshot of your recorded financial activity</p>
+            </div>
+            <span>✦</span>
         </div>
-        <div class="stat-value" id="profitValue">₹0</div>
-        <div class="stat-foot">
-            <span class="trend positive">✦ Your business earnings</span>
+
+        <div id="aiSmartInsights">
+            <div class="ai-insight">
+                <span class="ai-insight-icon">✧</span>
+                <div>
+                    <strong>Waiting for your business data</strong>
+                    <p>Add transactions to see useful financial summaries here.</p>
+                </div>
+            </div>
         </div>
-    </article>
+    </section>
+
+    <!-- QUICK ACTIONS -->
+    <section class="ai-panel">
+        <div class="ai-panel-heading">
+            <div>
+                <h2>Quick questions</h2>
+                <p>Choose a topic to start exploring</p>
+            </div>
+        </div>
+
+        <div class="ai-quick-actions">
+            <button type="button" class="ai-quick-action" data-ai-question="Summarise my sales.">
+                Sales summary
+            </button>
+
+            <button type="button" class="ai-quick-action" data-ai-question="Summarise my expenses.">
+                Expense summary
+            </button>
+
+            <button type="button" class="ai-quick-action" data-ai-question="Explain my current profit.">
+                Understand my profit
+            </button>
+
+            <button type="button" class="ai-quick-action" data-ai-question="Summarise my partner profit shares.">
+                Partner shares
+            </button>
+        </div>
+    </section>
+
+    <!-- CHAT -->
+    <section class="ai-panel ai-chat-panel" id="aiChatPanel">
+
+        <div class="ai-panel-heading">
+            <div>
+                <h2>Chat with ShaktiKhata AI</h2>
+                <p>Your business assistant</p>
+            </div>
+            <span class="ai-chat-status">Assistant interface</span>
+        </div>
+
+        <div id="aiWelcome">
+            <h3>What would you like to understand?</h3>
+            <p>
+                Ask about your sales, expenses, profit or business performance.
+            </p>
+        </div>
+
+        <div class="ai-chat-messages" id="aiChatMessages" aria-live="polite">
+            <div class="ai-message assistant">
+                Hello! Your business dashboard is ready. The AI response
+                connection will be configured separately.
+            </div>
+        </div>
+
+        <form id="aiChatForm" class="ai-chat-form">
+            <textarea
+                id="aiChatInput"
+                rows="2"
+                placeholder="Ask something about your business..."
+                required
+            ></textarea>
+
+            <button type="submit" id="aiSendBtn" class="ai-send-button">
+                Send ✦
+            </button>
+        </form>
+
+        <p id="aiStatus">
+            AI response service is not connected yet.
+        </p>
+
+    </section>
+
+</section>
+
+
+        </div>
+        <!-- END PAGE CONTAINER -->
+
+    </main>
 
 </div>
 
 
-        <div class="middle-grid">
-          <section class="panel chart-panel">
-            <div class="panel-heading">
-              <div><h2>Financial overview</h2><p>Track your sales and expenses over time</p></div>
-              <div class="chart-legend"><span><i class="legend-sales"></i>Sales</span><span><i class="legend-expenses"></i>Expenses</span></div>
-            </div>
-            <div class="chart-summary"><strong id="chartSales">₹0</strong><span>total sales in selected period</span></div>
-            <div class="chart-wrap">
-              <div class="y-labels"><span>₹ 15k</span><span>₹ 10k</span><span>₹ 5k</span><span>₹ 0</span></div>
-              <svg id="financeChart" viewBox="0 0 680 220" preserveAspectRatio="none" role="img" aria-label="Sales and expenses chart">
-                <defs>
-                  <linearGradient id="salesFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#9b78d7" stop-opacity=".22"/><stop offset="100%" stop-color="#9b78d7" stop-opacity="0"/></linearGradient>
-                </defs>
-                <g class="grid-lines"><line x1="0" y1="20" x2="680" y2="20"/><line x1="0" y1="78" x2="680" y2="78"/><line x1="0" y1="136" x2="680" y2="136"/><line x1="0" y1="194" x2="680" y2="194"/></g>
-                <path id="salesArea" class="sales-area" d=""/>
-                <polyline id="salesLine" class="sales-line" points=""/>
-                <polyline id="expensesLine" class="expenses-line" points=""/>
-                <g id="chartDots"></g>
-              </svg>
-              <div class="x-labels" id="chartLabels"><span>Week 1</span><span>Week 2</span><span>Week 3</span><span>Week 4</span></div>
-            </div>
-          </section>
+<!-- ================================= -->
+<!-- TRANSACTION MODAL -->
+<!-- ================================= -->
 
-          <section class="panel breakdown-panel">
-            <div class="panel-heading"><div><h2>Profit breakdown</h2><p>Where your money stands</p></div><span class="round-icon">◉</span></div>
-            <div class="donut-area">
-              <div class="donut" id="profitDonut"><div><strong id="donutProfit">₹0</strong><small>Net profit</small></div></div>
-            </div>
-            <div class="breakdown-list">
-              <div><span><i class="key-dot sales-key"></i>Sales</span><strong id="breakSales">₹0</strong></div>
-              <div><span><i class="key-dot expense-key"></i>Expenses</span><strong id="breakExpenses">₹0</strong></div>
-              <div><span><i class="key-dot investment-key"></i>Investment</span><strong id="breakInvestment">₹0</strong></div>
-            </div>
-          </section>
-        </div>
+<div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
 
-        <div class="bottom-grid">
-          <section class="panel transactions-panel">
-            <div class="panel-heading">
-              <div><h2>Recent transactions</h2><p>Your latest business activity</p></div>
-              <button class="text-button" id="viewAllBtn">View all <span>→</span></button>
-            </div>
-            <div class="table-scroll">
-              <table>
-                <thead>
-  <tr>
-    <th>TRANSACTION</th>
-    <th>DATE</th>
-    <th>CATEGORY</th>
-    <th>AMOUNT</th>
-    <th>ACTIONS</th>
-  </tr>
-</thead>
-                <tbody id="transactionRows"></tbody>
-              </table>
-              <div class="empty-state" id="emptyState">No transactions yet. Add your first transaction to get started.</div>
-            </div>
-          </section>
-
-          <section class="panel partner-panel">
-            <div class="panel-heading"><div><h2>Partner profit share</h2><p>Illustrative split of distributable profit</p></div><span class="round-icon">♧</span></div>
-            <div class="share-total"><span>Distributable profit</span><strong id="shareTotal">₹0</strong></div>
-            <div class="partner-row"><div class="partner-person"><span class="partner-avatar avatar-one">P1</span><span><strong>Partner 1</strong><small>50% share</small></span></div><strong id="partnerOne">₹0</strong></div>
-            <div class="partner-row"><div class="partner-person"><span class="partner-avatar avatar-two">P2</span><span><strong>Partner 2</strong><small>30% share</small></span></div><strong id="partnerTwo">₹0</strong></div>
-            <div class="partner-row"><div class="partner-person"><span class="partner-avatar avatar-three">P3</span><span><strong>Partner 3</strong><small>20% share</small></span></div><strong id="partnerThree">₹0</strong></div>
-            <p class="share-note">Demo split only. You can change partner names and percentages when we build the Partners page.</p>
-          </section>
-        </div>
-
-        <footer class="footer-note">Made with <span>♥</span> for women building businesses. <strong>ShaktiKhata</strong> · Demo dashboard</footer>
-        </section>
-
-<section class="page-section" id="page-Transactions" hidden>
-
-    <div class="welcome-row">
-        <div>
-            <div class="eyebrow">BUSINESS RECORDS</div>
-            <h1>Transactions</h1>
-            <p class="subheading">Manage all your business transactions in one place.</p>
-        </div>
-
-        <button id="transactionsAddBtn" class="btn-premium">
-            + Add Transaction
-        </button>
-    </div>
-
-    <div class="panel transactions-panel">
-        <div class="panel-heading">
-            <div>
-                <h2>All Transactions</h2>
-                <p>Your complete financial activity</p>
-            </div>
-        </div>
-
-        <div class="table-scroll">
-            <table>
-                <thead>
-                    <tr>
-                        <th>TRANSACTION</th>
-                        <th>DATE</th>
-                        <th>CATEGORY</th>
-                        <th>TYPE</th>
-                        <th>AMOUNT</th>
-                        <th>ACTIONS</th>
-                    </tr>
-                </thead>
-                <tbody id="allTransactionRows"></tbody>
-            </table>
-
-            <div class="empty-state" id="allTransactionsEmpty">
-                No transactions yet. Add your first transaction!
-            </div>
-        </div>
-    </div>
-
-</section>
-
-<!-- SALES PAGE -->
-<section class="page-section" id="page-Sales" hidden>
-
-    <div class="welcome-row">
-        <div>
-            <div class="eyebrow">REVENUE OVERVIEW</div>
-            <h1>Sales</h1>
-            <p class="subheading">
-                Track your business income and sales activity.
-            </p>
-        </div>
-
-        <button id="salesAddBtn" class="btn-premium">
-            + Add Sale
-        </button>
-    </div>
-
-    <div class="stats-grid">
-
-        <article class="stat-card">
-            <div class="stat-top">
-                <span>Total Sales</span>
-                <span class="stat-icon pink">↗</span>
-            </div>
-            <div class="stat-value income-amount" id="salesPageTotal">
-                ₹0
-            </div>
-            <div class="stat-foot">Total recorded income</div>
-        </article>
-
-        <article class="stat-card">
-            <div class="stat-top">
-                <span>Number of Sales</span>
-                <span class="stat-icon lilac">#</span>
-            </div>
-            <div class="stat-value" id="salesPageCount">0</div>
-            <div class="stat-foot">Recorded sales transactions</div>
-        </article>
-
-        <article class="stat-card">
-            <div class="stat-top">
-                <span>Average Sale</span>
-                <span class="stat-icon peach">₹</span>
-            </div>
-            <div class="stat-value" id="salesPageAverage">₹0</div>
-            <div class="stat-foot">Average amount per sale</div>
-        </article>
-
-    </div>
-
-    <section class="panel transactions-panel">
-        <div class="panel-heading">
-            <div>
-                <h2>Sales History</h2>
-                <p>All recorded sales transactions</p>
-            </div>
-        </div>
-
-        <div class="table-scroll">
-            <table>
-                <thead>
-                    <tr>
-                        <th>SALE</th>
-                        <th>DATE</th>
-                        <th>CATEGORY</th>
-                        <th>AMOUNT</th>
-                        <th>ACTIONS</th>
-                    </tr>
-                </thead>
-                <tbody id="salesRows"></tbody>
-            </table>
-
-            <div class="empty-state" id="salesEmpty">
-                No sales recorded yet.
-            </div>
-        </div>
-    </section>
-    </section>
-    <!-- EXPENSES PAGE -->
-<section class="page-section" id="page-Expenses" hidden>
-
-    <div class="welcome-row">
-        <div>
-            <div class="eyebrow">BUSINESS SPENDING</div>
-            <h1>Expenses</h1>
-            <p class="subheading">
-                Track and manage your business expenses.
-            </p>
-        </div>
-
-        <button id="expensesAddBtn" class="btn-premium">
-            + Add Expense
-        </button>
-    </div>
-
-    <div class="stats-grid">
-
-        <article class="stat-card">
-            <div class="stat-top">
-                <span>Total Expenses</span>
-                <span class="stat-icon pink">↘</span>
-            </div>
-            <div class="stat-value" id="expensesPageTotal">₹0</div>
-            <div class="stat-foot">Total recorded spending</div>
-        </article>
-
-        <article class="stat-card">
-            <div class="stat-top">
-                <span>Number of Expenses</span>
-                <span class="stat-icon lilac">#</span>
-            </div>
-            <div class="stat-value" id="expensesPageCount">0</div>
-            <div class="stat-foot">Recorded expense transactions</div>
-        </article>
-
-        <article class="stat-card">
-            <div class="stat-top">
-                <span>Average Expense</span>
-                <span class="stat-icon peach">₹</span>
-            </div>
-            <div class="stat-value" id="expensesPageAverage">₹0</div>
-            <div class="stat-foot">Average amount per expense</div>
-        </article>
-
-    </div>
-
-    <section class="panel transactions-panel">
-        <div class="panel-heading">
-            <div>
-                <h2>Expense History</h2>
-                <p>All recorded business expenses</p>
-            </div>
-        </div>
-
-        <div class="table-scroll">
-            <table>
-                <thead>
-                    <tr>
-                        <th>EXPENSE</th>
-                        <th>DATE</th>
-                        <th>CATEGORY</th>
-                        <th>AMOUNT</th>
-                        <th>ACTIONS</th>
-                    </tr>
-                </thead>
-                <tbody id="expensesRows"></tbody>
-            </table>
-
-            <div class="empty-state" id="expensesEmpty">
-                No expenses recorded yet.
-            </div>
-        </div>
-    </section>
-
-</section>
-
-
-
-
-
-  </div>
-    </main>
-  </div>
-
-  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
     <section class="transaction-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-      <div class="modal-heading"><div><div class="eyebrow">KEEP YOUR BOOKS UPDATED</div><h2 id="modalTitle">Add transaction</h2></div><button class="close-modal" id="closeModal" aria-label="Close">×</button></div>
-      <form id="transactionForm">
-        <label>Transaction name<input id="transactionName" type="text" placeholder="e.g. Lunch orders" required maxlength="60"></label>
-        <div class="form-row">
-          <label>Type<select id="transactionType"><option value="sale">Sale / Income</option><option value="expense">Expense</option><option value="investment">Investment</option></select></label>
-          <label>Amount (₹)<input id="transactionAmount" type="number" min="1" step="0.01" placeholder="e.g. 1500" required></label>
-        </div>
-        <div class="form-row">
-          <label>Category<select id="transactionCategory"><option>Sales</option><option>Ingredients</option><option>Packaging</option><option>Delivery</option><option>Equipment</option><option>Marketing</option><option>Other</option></select></label>
-          <label>Date<input id="transactionDate" type="date" required></label>
-        </div>
-        <label>Notes <span class="optional">(optional)</span><input id="transactionNotes" type="text" placeholder="Add a short note"></label>
-        <div class="modal-actions"><button type="button" class="cancel-button" id="cancelModal">Cancel</button><button type="submit" class="primary-button">Save transaction</button></div>
-      </form>
-    </section>
-  </div>
 
-  <div class="toast" id="toast" role="status"></div>
- <script type="module" src="script.js"></script>
+        <div class="modal-heading">
+
+            <div>
+                <div class="eyebrow">KEEP YOUR BOOKS UPDATED</div>
+                <h2 id="modalTitle">Add transaction</h2>
+            </div>
+
+            <button class="close-modal" id="closeModal" aria-label="Close">
+                ×
+            </button>
+
+        </div>
+
+        <form id="transactionForm">
+
+            <label>
+                Transaction name
+                <input
+                    id="transactionName"
+                    type="text"
+                    placeholder="e.g. Lunch orders"
+                    required
+                    maxlength="60"
+                >
+            </label>
+
+            <div class="form-row">
+
+                <label>
+                    Type
+                    <select id="transactionType">
+                        <option value="sale">Sale / Income</option>
+                        <option value="expense">Expense</option>
+                        <option value="investment">Investment</option>
+                    </select>
+                </label>
+
+                <label>
+                    Amount (₹)
+                    <input
+                        id="transactionAmount"
+                        type="number"
+                        min="1"
+                        step="0.01"
+                        placeholder="e.g. 1500"
+                        required
+                    >
+                </label>
+
+            </div>
+
+            <div class="form-row">
+
+                <label>
+                    Category
+                    <select id="transactionCategory">
+                        <option>Sales</option>
+                        <option>Ingredients</option>
+                        <option>Packaging</option>
+                        <option>Delivery</option>
+                        <option>Equipment</option>
+                        <option>Marketing</option>
+                        <option>Other</option>
+                    </select>
+                </label>
+
+                <label>
+                    Date
+                    <input id="transactionDate" type="date" required>
+                </label>
+
+            </div>
+
+            <label>
+                Notes <span class="optional">(optional)</span>
+                <input
+                    id="transactionNotes"
+                    type="text"
+                    placeholder="Add a short note"
+                >
+            </label>
+
+            <div class="modal-actions">
+
+                <button type="button" class="cancel-button" id="cancelModal">
+                    Cancel
+                </button>
+
+                <button type="submit" class="primary-button">
+                    Save transaction
+                </button>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+
+<!-- TOAST -->
+<div class="toast" id="toast" role="status"></div>
+
+
+<!-- EXISTING JAVASCRIPT FILES -->
+<script type="module" src="script.js"></script>
 <script type="module" src="dashboard-auth.js"></script>
+
 </body>
 </html>

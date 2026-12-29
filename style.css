@@ -4,36 +4,36 @@
 /* =========================================
    SHAKTIKHATA — ROSE PINK LUXURY
 ========================================= */
-
 :root {
-  --pink: #d65c8b;
-  --pink-dark: #a83c6b;
-  --pink-soft: #f9dce9;
-  --pink-light: #fff0f6;
+  --pink: #c66b8c;
+  --pink-dark: #98435f;
+  --pink-soft: #f3dce5;
+  --pink-light: #fff5f7;
 
-  --purple: #7042a8;
-  --purple-dark: #432365;
-  --purple-light: #a77bd5;
+  --purple: #80546f;
+  --purple-dark: #482b3c;
+  --purple-light: #b68ba2;
 
-  --lavender: #eee3fa;
-  --lavender-light: #f8f3fd;
-  --lavender-dark: #dbc6ef;
+  --lavender: #f5e9ef;
+  --lavender-light: #fcf7f8;
+  --lavender-dark: #e9d4df;
 
-  --plum: #38203f;
-  --text: #49334f;
-  --muted: #67516d;
+  --plum: #392535;
+  --text: #493542;
+  --muted: #8c7884;
 
   --white: #ffffff;
-  --border: #decaed;
+  --border: #ead8e0;
 
-  --rose-indicator: #bd416f;
-  --green: #a93465;
+  --rose-indicator: #c66b8c;
+  --green: #49866e;
 
-  --shadow: 0 8px 26px rgba(63, 27, 75, .11);
-  --shadow-hover: 0 14px 32px rgba(63, 27, 75, .17);
+  --shadow: 0 8px 28px rgba(72, 43, 60, .075);
+  --shadow-hover: 0 14px 34px rgba(72, 43, 60, .13);
 
-  --radius: 19px;
+  --radius: 20px;
 }
+
 
 /* =========================================
    RESET
@@ -52,10 +52,11 @@ html {
 body {
   min-height: 100vh;
   font-family: 'DM Sans', sans-serif;
-  background: #d65c8b;
+  background: #fbf5f7;
   color: var(--text);
-  font-weight: 700;
+  font-weight: 400;
 }
+
 
 button,
 input,
@@ -110,9 +111,9 @@ textarea:focus-visible {
   padding: 25px 17px;
   overflow-y: auto;
 
-  background:
-    radial-gradient(circle at 10% 5%, rgba(192, 150, 239, .24), transparent 32%),
-    linear-gradient(165deg, #593287, #402060 65%, #2e1744);
+background:
+  radial-gradient(circle at 15% 5%, rgba(226, 174, 197, .20), transparent 32%),
+  linear-gradient(160deg, #59384c 0%, #482b3c 55%, #30202d 100%);
 
   color: #ffffff;
   box-shadow: 8px 0 30px rgba(39, 12, 49, .2);
@@ -280,10 +281,12 @@ textarea:focus-visible {
   margin-left: 248px;
   padding: 25px 30px 35px;
 
-  background:
-    radial-gradient(ellipse at 90% 0%, rgba(255, 224, 237, .48), transparent 35%),
-    radial-gradient(ellipse at 5% 90%, rgba(255, 194, 219, .24), transparent 38%),
-    linear-gradient(140deg, #e783a8, #d65c8b 52%, #bd4779);
+
+background:
+  radial-gradient(ellipse at 90% 0%, rgba(241, 210, 222, .65), transparent 36%),
+  radial-gradient(ellipse at 5% 90%, rgba(245, 224, 232, .45), transparent 38%),
+  linear-gradient(145deg, #fbf5f7, #f6eaf0 55%, #f9f1f4);
+
 }
 
 .page-content {
@@ -305,7 +308,7 @@ textarea:focus-visible {
 }
 
 .breadcrumb {
-  color: #ffffff;
+  color: #59384c;
   font-size: 12px;
   font-weight: 800;
 }
@@ -317,7 +320,7 @@ textarea:focus-visible {
 }
 
 .today-label {
-  color: #ffffff;
+  color: #59384c;
   font-size: 12px;
   font-weight: 800;
 }
@@ -362,7 +365,7 @@ textarea:focus-visible {
 
 .eyebrow {
   margin-bottom: 8px;
-  color: #ffffff;
+  color: #59384c;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 2px;
@@ -379,7 +382,7 @@ h1 {
 
 .subheading {
   margin-top: 7px;
-  color: #ffffff;
+  color: #59384c;
   font-size: 13px;
   font-weight: 700;
   line-height: 1.6;
@@ -1346,4 +1349,1494 @@ form textarea:focus {
 }
 .page-section[hidden] {
     display: none !important;
+}
+
+/* ==========================================
+   ROSE ATELIER — TEXT CONTRAST & FINISH
+========================================== */
+
+/* Main dashboard text */
+.main-content,
+.main-content p,
+.main-content span,
+.main-content label,
+.main-content small,
+.main-content strong,
+.main-content div {
+  color: #493342;
+}
+
+/* Main headings */
+.main-content h1,
+.main-content h2,
+.main-content h3,
+.main-content h4 {
+  color: #482b3c;
+}
+
+/* Topbar and welcome text */
+.main-content .breadcrumb,
+.main-content .today-label,
+.main-content .eyebrow,
+.main-content .subheading {
+  color: #59384c;
+}
+
+/* Card surfaces */
+.stat-card,
+.panel {
+  background: linear-gradient(145deg, #ffffff, #fcf5f8);
+  border: 1px solid #ead6df;
+  box-shadow: 0 9px 28px rgba(72, 43, 60, .07);
+}
+
+/* Card headings */
+.stat-top > span:first-child,
+.panel-heading h2,
+.panel-heading h3 {
+  color: #59384c;
+}
+
+/* Financial figures */
+.stat-value,
+.chart-summary,
+.share-total strong {
+  color: #482b3c;
+}
+
+/* Secondary text */
+.stat-foot,
+.panel-heading p,
+.share-note,
+.partner-person small {
+  color: #806b79;
+}
+
+/* Tables */
+table th {
+  background: #f2e2e9;
+  color: #59384c;
+}
+
+table td,
+.transaction-name,
+.partner-person strong {
+  color: #493342;
+}
+
+/* Chart labels */
+.chart-legend span,
+.x-labels,
+.y-labels {
+  color: #59384c;
+}
+
+/* Buttons */
+.primary-button,
+.add-transaction-btn {
+  background: linear-gradient(120deg, #b96786, #88445f);
+  color: #ffffff;
+}
+
+/* Preserve white text on dark sidebar */
+.sidebar,
+.sidebar * {
+  color: #fff5f8;
+}
+
+.sidebar .workspace-label,
+.sidebar .tools-label {
+  color: #e9cbd8;
+}
+
+.sidebar .nav-link.active {
+  color: #ffffff;
+}
+
+/* Forms */
+.main-content input,
+.main-content select,
+.main-content textarea {
+  color: #493342;
+  background: #ffffff;
+}
+
+.main-content input::placeholder,
+.main-content textarea::placeholder {
+  color: #927d89;
+}
+
+/* Footer */
+.main-content .footer-note {
+  color: #806b79;
+}
+
+/* Keep hidden pages hidden */
+.page-section[hidden] {
+  display: none !important;
+}
+
+/* ==========================================
+   ROSE ATELIER — DEEPER CARD SURFACES
+========================================== */
+
+/* Summary cards */
+.stat-card {
+  background: linear-gradient(145deg, #f0dce5, #e8ceda);
+  border: 1px solid #dfbdcc;
+  box-shadow: 0 9px 25px rgba(92, 48, 69, .10);
+}
+
+/* Net profit card */
+.stats-grid .stat-card:nth-child(4) {
+  background: linear-gradient(145deg, #e5d2e0, #d8bfd1);
+  border-color: #cdb0c2;
+}
+
+/* Main panels and chart cards */
+.panel {
+  background: linear-gradient(145deg, #f3e4eb, #ead5df);
+  border: 1px solid #dfc4d1;
+  box-shadow: 0 9px 26px rgba(92, 48, 69, .09);
+}
+
+/* Card hover */
+.stat-card:hover,
+.panel:hover {
+  box-shadow: 0 14px 32px rgba(92, 48, 69, .15);
+  transform: translateY(-3px);
+}
+
+/* Donut centre */
+.donut::before {
+  background: #f0e1e9;
+}
+
+/* Table heading */
+table th {
+  background: #e7d0dc;
+}
+
+/* Partner total */
+.share-total {
+  background: #e5d0dc;
+}
+
+/* Modal */
+.transaction-modal {
+  background: linear-gradient(145deg, #f5e7ed, #ead5df);
+}
+
+/* Text contrast */
+.stat-card *,
+.panel *,
+.share-total * {
+  color: #493342;
+}
+/* ROSE ATELIER — DEEPER BLUSH CARD SHADES */
+
+.stat-card {
+  background: linear-gradient(145deg, #e8cbd8, #dfbdcd);
+  border: 1px solid #d4aebe;
+  box-shadow: 0 10px 26px rgba(92, 48, 69, .13);
+}
+
+.stats-grid .stat-card:nth-child(4) {
+  background: linear-gradient(145deg, #ddc0d2, #d2aec4);
+  border-color: #c69db5;
+}
+
+.panel {
+  background: linear-gradient(145deg, #ead4df, #dfc3d1);
+  border: 1px solid #d5b3c3;
+  box-shadow: 0 10px 28px rgba(92, 48, 69, .12);
+}
+
+.donut::before {
+  background: #e6ceda;
+}
+
+table th {
+  background: #dec1d0;
+}
+
+.share-total {
+  background: #dcc0ce;
+}
+
+.transaction-modal {
+  background: linear-gradient(145deg, #eddae3, #dfc3d1);
+}
+
+.stat-card *,
+.panel *,
+.share-total * {
+  color: #493342;
+}
+
+/* =====================================================
+   SHAKTIKHATA — ROSE ATELIER AI BUSINESS ADVISOR
+   Dedicated AI page styling
+===================================================== */
+
+#page-AI\ Business\ Advisor {
+  width: 100%;
+  max-width: 1500px;
+  margin: 0 auto;
+  color: #493342;
+}
+
+/* HEADER */
+
+#page-AI\ Business\ Advisor .ai-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+#page-AI\ Business\ Advisor .ai-header h1 {
+  color: #482b3c;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(25px, 3vw, 35px);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+}
+
+#page-AI\ Business\ Advisor .ai-header h1 span {
+  color: #c66b8c;
+}
+
+#page-AI\ Business\ Advisor .ai-header p {
+  margin-top: 8px;
+  color: #806b79;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+#page-AI\ Business\ Advisor .ai-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border: 1px solid #d9bdca;
+  border-radius: 30px;
+  background: #ead4df;
+  color: #59384c;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.ai-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #579579;
+  box-shadow: 0 0 0 4px rgba(87,149,121,.13);
+}
+
+/* HERO */
+
+#page-AI\ Business\ Advisor .ai-hero {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  min-height: 285px;
+  margin-bottom: 30px;
+  padding: 38px 44px;
+  overflow: hidden;
+  border: 1px solid #d6b1c2;
+  border-radius: 25px;
+  background:
+    radial-gradient(circle at 80% 40%, rgba(255,255,255,.7), transparent 32%),
+    radial-gradient(circle at 15% 100%, rgba(255,255,255,.35), transparent 40%),
+    linear-gradient(115deg, #e6bdce 0%, #f0d8e2 48%, #dfbfd0 100%);
+  box-shadow: 0 15px 38px rgba(92,48,69,.13);
+}
+
+.ai-hero::before,
+.ai-hero::after {
+  content: "";
+  position: absolute;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.ai-hero::before {
+  width: 260px;
+  height: 260px;
+  right: 8%;
+  top: -150px;
+}
+
+.ai-hero::after {
+  width: 190px;
+  height: 190px;
+  right: 18%;
+  bottom: -140px;
+}
+
+.ai-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+}
+
+.ai-hero-label {
+  display: inline-block;
+  margin-bottom: 15px;
+  color: #98435f;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.ai-hero-content h2 {
+  color: #482b3c;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(27px, 3.4vw, 39px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1.4px;
+}
+
+.ai-hero-content p {
+  max-width: 440px;
+  margin-top: 13px;
+  color: #705263;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.8;
+}
+
+.ai-hero .ai-quick-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 22px;
+  padding: 13px 19px;
+  border: 1px solid rgba(255,255,255,.25);
+  border-radius: 12px;
+  background: linear-gradient(120deg, #a95376, #713c59);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 800;
+  box-shadow: 0 8px 20px rgba(93,43,67,.22);
+  transition: .25s ease;
+}
+
+.ai-hero .ai-quick-action:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(93,43,67,.28);
+}
+
+/* ROBOT ILLUSTRATION */
+
+.ai-robot {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  flex: 0 0 215px;
+  width: 215px;
+  height: 215px;
+}
+
+.ai-robot-glow {
+  position: absolute;
+  width: 175px;
+  height: 175px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.55);
+  box-shadow:
+    0 0 35px rgba(255,255,255,.55),
+    0 0 70px rgba(177,103,139,.2);
+}
+
+.ai-robot-face {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 125px;
+  height: 125px;
+  border: 5px solid rgba(255,255,255,.8);
+  border-radius: 37px;
+  background: linear-gradient(145deg, #fff8fb, #e9c8d8);
+  font-size: 65px;
+  box-shadow: 0 15px 30px rgba(91,46,68,.18);
+  animation: aiFloat 4s ease-in-out infinite;
+}
+
+.ai-robot-orbit {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  color: #a34d72;
+  font-size: 30px;
+  animation: aiSparkle 3s ease-in-out infinite;
+}
+
+.ai-robot-caption {
+  position: absolute;
+  bottom: 7px;
+  color: #75445b;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+@keyframes aiFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes aiSparkle {
+  0%, 100% { transform: rotate(0) scale(1); opacity: .8; }
+  50% { transform: rotate(18deg) scale(1.2); opacity: 1; }
+}
+
+/* SECTION HEADING */
+
+.ai-section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 29px 0 17px;
+}
+
+.ai-section-heading h2 {
+  color: #482b3c;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.ai-section-heading p {
+  margin-top: 5px;
+  color: #806b79;
+  font-size: 11px;
+}
+
+.ai-live-label {
+  padding: 7px 11px;
+  border: 1px solid #d5b3c3;
+  border-radius: 20px;
+  background: #ead4df;
+  color: #88445f;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+/* FINANCIAL STAT CARDS */
+
+.ai-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.ai-stat-card {
+  min-width: 0;
+  padding: 21px;
+  border: 1px solid #d9b9c8;
+  border-radius: 19px;
+  background: linear-gradient(145deg, #ead2dd, #dfc0cf);
+  box-shadow: 0 8px 23px rgba(92,48,69,.09);
+  transition: .25s ease;
+}
+
+.ai-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 13px 28px rgba(92,48,69,.15);
+}
+
+.ai-stat-card:nth-child(2) {
+  background: linear-gradient(145deg, #e7d4e2, #d9c1d5);
+}
+
+.ai-stat-card:nth-child(3) {
+  background: linear-gradient(145deg, #e6cbd8, #d9b7c8);
+}
+
+.ai-stat-card:nth-child(4) {
+  background: linear-gradient(145deg, #e4d5e8, #d5c2dc);
+}
+
+.ai-stat-card > span {
+  display: block;
+  color: #76566a;
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.ai-stat-card strong {
+  display: block;
+  margin: 13px 0 9px;
+  color: #482b3c;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(20px, 2vw, 27px);
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+
+.ai-stat-card small {
+  color: #806b79;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* MAIN AI GRID */
+
+.ai-dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr);
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.ai-panel {
+  min-width: 0;
+  margin-bottom: 19px;
+  padding: 22px;
+  border: 1px solid #d9bdca;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ead4df, #dfc3d1);
+  box-shadow: 0 9px 27px rgba(92,48,69,.10);
+}
+
+.ai-dashboard-grid .ai-panel {
+  margin-bottom: 0;
+}
+
+.ai-panel-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 19px;
+}
+
+.ai-panel-heading h2 {
+  color: #482b3c;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.ai-panel-heading p {
+  margin-top: 5px;
+  color: #806b79;
+  font-size: 11px;
+  line-height: 1.6;
+}
+
+.ai-panel-heading > span {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 12px;
+  background: #d8b8c9;
+  color: #874762;
+  font-size: 18px;
+}
+
+/* PERFORMANCE CHART */
+
+.ai-chart-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 215px;
+  overflow: hidden;
+  border: 1px solid #ddc3d0;
+  border-radius: 15px;
+  background: rgba(255,255,255,.28);
+  color: #705263;
+}
+
+.ai-chart-container svg {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
+.ai-chart-empty {
+  max-width: 260px;
+  padding: 20px;
+  color: #806b79;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.ai-chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 15px;
+}
+
+.ai-chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #705263;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+/* PROFIT DISTRIBUTION */
+
+.ai-profit-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 15px;
+  padding: 20px;
+  border: 1px solid #d7b4c5;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #e4c5d4, #d9b5c7);
+}
+
+.ai-profit-summary strong {
+  color: #482b3c;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.ai-profit-summary span {
+  color: #806074;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* INSIGHT ITEMS */
+
+.ai-insight {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  margin-bottom: 11px;
+  padding: 14px;
+  border: 1px solid #dfc4d1;
+  border-radius: 14px;
+  background: rgba(255,255,255,.32);
+}
+
+.ai-insight:last-child {
+  margin-bottom: 0;
+}
+
+.ai-insight-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 35px;
+  width: 35px;
+  height: 35px;
+  border-radius: 11px;
+  background: #dfc0cf;
+  color: #88445f;
+  font-size: 16px;
+}
+
+.ai-insight strong {
+  display: block;
+  margin-bottom: 5px;
+  color: #59384c;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ai-insight p {
+  color: #806b79;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+/* SMART INSIGHTS */
+
+.ai-insights-panel {
+  margin-bottom: 19px;
+}
+
+/* QUICK QUESTIONS */
+
+.ai-quick-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.ai-quick-actions .ai-quick-action {
+  min-height: 48px;
+  padding: 11px 13px;
+  border: 1px solid #d5b2c3;
+  border-radius: 12px;
+  background: #e6cbd8;
+  color: #59384c;
+  font-size: 11px;
+  font-weight: 800;
+  transition: .2s ease;
+}
+
+.ai-quick-actions .ai-quick-action:hover {
+  transform: translateY(-3px);
+  border-color: #bd829e;
+  background: #dbb5c7;
+  box-shadow: 0 7px 16px rgba(92,48,69,.12);
+}
+
+/* CHAT PANEL */
+
+.ai-chat-panel {
+  margin-top: 20px;
+}
+
+.ai-chat-status {
+  padding: 7px 11px;
+  border: 1px solid #d7bdca;
+  border-radius: 20px;
+  background: #e6ceda;
+  color: #765267;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+#page-AI\ Business\ Advisor #aiWelcome {
+  margin-bottom: 15px;
+  padding: 17px;
+  border-radius: 14px;
+  background: rgba(255,255,255,.3);
+}
+
+#page-AI\ Business\ Advisor #aiWelcome h3 {
+  color: #59384c;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+#page-AI\ Business\ Advisor #aiWelcome p {
+  margin-top: 5px;
+  color: #806b79;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.ai-chat-messages {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 340px;
+  min-height: 95px;
+  margin-bottom: 16px;
+  padding: 15px;
+  overflow-y: auto;
+  border: 1px solid #dec4d1;
+  border-radius: 15px;
+  background: rgba(255,255,255,.28);
+}
+
+.ai-message {
+  max-width: 85%;
+  padding: 12px 15px;
+  border-radius: 14px;
+  color: #59384c;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.ai-message.assistant {
+  align-self: flex-start;
+  border: 1px solid #dfc2d0;
+  background: #f1e0e8;
+}
+
+.ai-message.user {
+  align-self: flex-end;
+  background: linear-gradient(120deg, #a95376, #713c59);
+  color: #ffffff;
+}
+
+.ai-chat-form {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.ai-chat-form textarea {
+  flex: 1;
+  min-height: 54px;
+  border: 1px solid #d4b4c4;
+  border-radius: 13px;
+  background: #fff9fb;
+  color: #493342;
+  font-size: 12px;
+}
+
+.ai-send-button {
+  min-height: 47px;
+  padding: 0 20px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(120deg, #a95376, #713c59);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  box-shadow: 0 6px 17px rgba(92,48,69,.2);
+  transition: .2s ease;
+}
+
+.ai-send-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+}
+
+#page-AI\ Business\ Advisor #aiStatus {
+  margin-top: 12px;
+  color: #806b79;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* RESPONSIVE AI ADVISOR */
+
+@media (max-width: 1100px) {
+  .ai-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ai-dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-quick-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  #page-AI\ Business\ Advisor .ai-hero {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 27px 23px;
+  }
+
+  .ai-robot {
+    align-self: center;
+    flex-basis: 190px;
+    width: 190px;
+    height: 190px;
+  }
+
+  .ai-robot-face {
+    width: 110px;
+    height: 110px;
+    font-size: 56px;
+  }
+
+  .ai-robot-glow {
+    width: 150px;
+    height: 150px;
+  }
+
+  .ai-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .ai-panel {
+    padding: 16px;
+  }
+
+  .ai-chat-form {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .ai-send-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 390px) {
+  .ai-stats-grid,
+  .ai-quick-actions {
+    grid-template-columns: 1fr;
+  }
+
+  .ai-stat-card {
+    padding: 17px;
+  }
+}
+
+/* =====================================================
+   SHAKTIKHATA — ROSE GARDEN LUXURY
+   Floral details for AI Advisor cards and buttons
+===================================================== */
+
+/* Floral colour palette */
+#page-AI\ Business\ Advisor {
+    --flower-rose: #bd6687;
+    --flower-deep: #88445f;
+    --flower-petal: #f8e5ed;
+    --flower-line: #d8a8bd;
+    --flower-cream: #fff7fa;
+}
+
+/* HERO — soft botanical atmosphere */
+#page-AI\ Business\ Advisor .ai-hero {
+    background:
+        radial-gradient(circle at 94% 12%, rgba(255,255,255,.65), transparent 18%),
+        radial-gradient(circle at 7% 90%, rgba(255,255,255,.5), transparent 23%),
+        radial-gradient(ellipse at 80% 85%, rgba(190,113,148,.19), transparent 35%),
+        linear-gradient(120deg, #efd3df, #f7e7ed 48%, #e6c6d5);
+    border: 1px solid #d9afc0;
+}
+
+/* FLORAL CORNER DETAILS ON STAT CARDS */
+#page-AI\ Business\ Advisor .ai-stat-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    border-radius: 22px;
+    border: 1px solid #d9b5c5;
+    background-image:
+        radial-gradient(circle at 100% 0%, rgba(255,255,255,.65), transparent 43%),
+        linear-gradient(145deg, #f4dfe8, #e7c8d7);
+}
+
+#page-AI\ Business\ Advisor .ai-stat-card::after {
+    content: "❀";
+    position: absolute;
+    z-index: -1;
+    right: 12px;
+    top: 2px;
+    color: rgba(153, 77, 111, .15);
+    font-size: 76px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+#page-AI\ Business\ Advisor .ai-stat-card:nth-child(2)::after {
+    content: "✿";
+    color: rgba(130, 83, 117, .15);
+}
+
+#page-AI\ Business\ Advisor .ai-stat-card:nth-child(3)::after {
+    content: "❋";
+    color: rgba(171, 91, 126, .15);
+}
+
+#page-AI\ Business\ Advisor .ai-stat-card:nth-child(4)::after {
+    content: "✾";
+    color: rgba(130, 83, 117, .16);
+}
+
+/* FLORAL PANELS */
+#page-AI\ Business\ Advisor .ai-panel {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #d9b6c6;
+    border-radius: 23px;
+    background:
+        radial-gradient(circle at 100% 100%, rgba(255,255,255,.36), transparent 30%),
+        linear-gradient(145deg, #f2dfe7, #e8ceda);
+    box-shadow: 0 10px 28px rgba(92,48,69,.10);
+}
+
+#page-AI\ Business\ Advisor .ai-panel::after {
+    content: "❀";
+    position: absolute;
+    right: 13px;
+    bottom: 4px;
+    color: rgba(153, 77, 111, .10);
+    font-size: 65px;
+    line-height: 1;
+    pointer-events: none;
+}
+
+#page-AI\ Business\ Advisor .ai-panel-heading,
+#page-AI\ Business\ Advisor .ai-panel > div,
+#page-AI\ Business\ Advisor .ai-panel > h2 {
+    position: relative;
+    z-index: 1;
+}
+
+/* FLORAL INSIGHT CARDS */
+#page-AI\ Business\ Advisor .ai-insight {
+    position: relative;
+    border: 1px solid #e0bdcc;
+    border-radius: 17px;
+    background: linear-gradient(130deg, #fff4f8, #f1dce6);
+    transition: .25s ease;
+}
+
+#page-AI\ Business\ Advisor .ai-insight:hover {
+    transform: translateY(-3px);
+    border-color: #c98ba6;
+    box-shadow: 0 9px 20px rgba(132,67,96,.10);
+}
+
+#page-AI\ Business\ Advisor .ai-insight-icon {
+    border: 1px solid #e4bfd0;
+    border-radius: 13px;
+    background: linear-gradient(145deg, #fcecf2, #e8c7d7);
+    color: #984b6b;
+}
+
+/* FLOWER-INSPIRED BUTTONS */
+#page-AI\ Business\ Advisor .ai-quick-action,
+#page-AI\ Business\ Advisor .ai-send-button {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #c98ca6;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #bd6d8c, #914b69 65%, #75405c);
+    color: #fff9fb;
+    box-shadow: 0 7px 18px rgba(117,64,92,.20);
+    transition: transform .25s ease, box-shadow .25s ease;
+}
+
+#page-AI\ Business\ Advisor .ai-quick-action::after,
+#page-AI\ Business\ Advisor .ai-send-button::after {
+    content: "✿";
+    position: absolute;
+    right: 11px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255,255,255,.27);
+    font-size: 22px;
+    pointer-events: none;
+}
+
+#page-AI\ Business\ Advisor .ai-quick-action:hover,
+#page-AI\ Business\ Advisor .ai-send-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 11px 24px rgba(117,64,92,.27);
+    filter: brightness(1.07);
+}
+
+/* HERO BUTTON */
+#page-AI\ Business\ Advisor .ai-hero .ai-quick-action {
+    padding-right: 43px;
+}
+
+/* QUICK QUESTION BUTTONS */
+#page-AI\ Business\ Advisor .ai-quick-actions .ai-quick-action {
+    padding-right: 36px;
+    background: linear-gradient(145deg, #f8e8ef, #e9ccda);
+    color: #704056;
+    border: 1px solid #d9afc0;
+    box-shadow: 0 5px 14px rgba(92,48,69,.07);
+}
+
+#page-AI\ Business\ Advisor .ai-quick-actions .ai-quick-action::after {
+    color: rgba(151,73,109,.28);
+}
+
+#page-AI\ Business\ Advisor .ai-quick-actions .ai-quick-action:hover {
+    background: linear-gradient(145deg, #f3dce7, #e3bfd0);
+    color: #593448;
+}
+
+/* CHAT AREA */
+#page-AI\ Business\ Advisor .ai-chat-messages {
+    border: 1px solid #dfbdcc;
+    border-radius: 19px;
+    background: rgba(255,248,251,.48);
+}
+
+#page-AI\ Business\ Advisor .ai-message.assistant {
+    border: 1px solid #e2bdce;
+    border-radius: 16px 16px 16px 5px;
+    background: linear-gradient(145deg, #fff5f8, #f2dce6);
+}
+
+#page-AI\ Business\ Advisor .ai-message.user {
+    border-radius: 16px 16px 5px 16px;
+    background: linear-gradient(120deg, #b96786, #75405c);
+}
+
+/* INPUT */
+#page-AI\ Business\ Advisor .ai-chat-form textarea {
+    border: 1px solid #d9b3c4;
+    border-radius: 15px;
+    background: #fff9fb;
+}
+
+#page-AI\ Business\ Advisor .ai-chat-form textarea:focus {
+    border-color: #bd6d8c;
+    box-shadow: 0 0 0 4px rgba(189,109,140,.12);
+}
+
+/* SMALL FLORAL STATUS ACCENT */
+#page-AI\ Business\ Advisor .ai-status-badge {
+    background: linear-gradient(120deg, #fff5f8, #f0dce6);
+    border-color: #dfbdcc;
+}
+
+/* RESPONSIVE SAFETY */
+@media (max-width: 760px) {
+    #page-AI\ Business\ Advisor .ai-stat-card::after {
+        font-size: 58px;
+    }
+
+    #page-AI\ Business\ Advisor .ai-panel::after {
+        font-size: 48px;
+    }
+}
+
+/* ==========================================
+   SHAKTIKHATA — DARK ROSE GARDEN
+   Richer floral details across the app
+========================================== */
+
+:root {
+    --rose-deep: #78384f;
+    --rose-dark: #54283d;
+    --rose-bloom: #a34f6b;
+    --rose-gold: #c49a83;
+    --rose-ink: #3e2634;
+}
+
+/* FLORAL DECORATION — SHARED */
+.stat-card,
+.ai-stat-card,
+.panel,
+.ai-panel,
+.transactions-panel,
+.chart-card {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Dark botanical corner ornaments */
+.stat-card::after,
+.ai-stat-card::after,
+.panel::after,
+.ai-panel::after,
+.transactions-panel::after,
+.chart-card::after {
+    content: "❀";
+    position: absolute;
+    top: 7px;
+    right: 15px;
+    font-size: 42px;
+    line-height: 1;
+    color: rgba(120, 56, 79, 0.25);
+    pointer-events: none;
+    z-index: 0;
+    transform: rotate(16deg);
+}
+
+/* Second smaller flower */
+.stat-card::before,
+.ai-stat-card::before,
+.panel::before,
+.ai-panel::before,
+.transactions-panel::before,
+.chart-card::before {
+    content: "✿";
+    position: absolute;
+    bottom: 7px;
+    left: 12px;
+    font-size: 25px;
+    color: rgba(120, 56, 79, 0.19);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Keep card content above ornaments */
+.stat-card > *,
+.ai-stat-card > *,
+.panel > *,
+.ai-panel > *,
+.transactions-panel > *,
+.chart-card > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* DARKER BUTTONS */
+button,
+.btn,
+.ai-quick-action,
+.ai-send-button {
+    position: relative;
+    overflow: hidden;
+    border-color: rgba(120, 56, 79, 0.35);
+}
+
+button:not(.sidebar button),
+.btn,
+.ai-quick-action,
+.ai-send-button {
+    box-shadow: 0 5px 15px rgba(84, 40, 61, 0.16);
+}
+
+.ai-quick-action,
+.ai-send-button {
+    background: linear-gradient(135deg, #78384f, #54283d);
+    color: #fff8fa;
+}
+
+.ai-quick-action::after,
+.ai-send-button::after {
+    content: "✿";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255, 230, 237, 0.72);
+    font-size: 17px;
+    pointer-events: none;
+}
+
+.ai-quick-action {
+    padding-right: 42px;
+}
+
+/* SIDEBAR — DEEP ROSE GARDEN */
+#sidebar {
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(
+            circle at 10% 12%,
+            rgba(191, 111, 139, 0.20),
+            transparent 27%
+        ),
+        linear-gradient(165deg, #48283d, #321d2d 72%, #261725);
+}
+
+#sidebar::before {
+    content: "✿";
+    position: absolute;
+    top: 76px;
+    right: 12px;
+    font-size: 65px;
+    color: rgba(218, 157, 174, 0.20);
+    pointer-events: none;
+}
+
+#sidebar::after {
+    content: "❀";
+    position: absolute;
+    bottom: 35px;
+    left: 9px;
+    font-size: 75px;
+    color: rgba(218, 157, 174, 0.17);
+    pointer-events: none;
+}
+
+#sidebar > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* SIDEBAR NAVIGATION */
+#sidebar .nav-item,
+#sidebar button {
+    transition: background 0.25s ease, transform 0.25s ease;
+}
+
+#sidebar .nav-item:hover {
+    background: rgba(201, 133, 157, 0.18);
+}
+
+/* DASHBOARD CARDS — DEEPER ROSE SHADES */
+.stat-card {
+    background: linear-gradient(
+        145deg,
+        #e8c5d2,
+        #d8aebb
+    );
+    border: 1px solid rgba(120, 56, 79, 0.20);
+    box-shadow: 0 9px 25px rgba(84, 40, 61, 0.10);
+}
+
+.panel,
+.transactions-panel,
+.chart-card {
+    background: linear-gradient(
+        145deg,
+        #f0dce4,
+        #e4c8d4
+    );
+    border: 1px solid rgba(120, 56, 79, 0.17);
+}
+
+/* FLORAL HOVER DETAIL */
+.stat-card:hover,
+.ai-stat-card:hover,
+.panel:hover,
+.ai-panel:hover {
+    box-shadow: 0 14px 30px rgba(84, 40, 61, 0.17);
+}
+
+/* AI ADVISOR — BOLDER BOTANICAL DETAILS */
+#page-AI\ Business\ Advisor .ai-hero {
+    border: 1px solid rgba(196, 154, 131, 0.35);
+    box-shadow: 0 15px 38px rgba(84, 40, 61, 0.18);
+}
+
+#page-AI\ Business\ Advisor .ai-hero-content::after {
+    content: "❀";
+    display: block;
+    margin-top: 10px;
+    font-size: 30px;
+    color: #d5a0b1;
+}
+
+#page-AI\ Business\ Advisor .ai-insight {
+    border-left: 3px solid #98435f;
+}
+
+/* MOBILE SAFETY */
+@media (max-width: 760px) {
+    #sidebar::before {
+        font-size: 48px;
+    }
+
+    #sidebar::after {
+        font-size: 55px;
+    }
+
+    .stat-card::after,
+    .ai-stat-card::after,
+    .panel::after,
+    .ai-panel::after {
+        font-size: 30px;
+    }
+}
+
+/* ==========================================
+   SHAKTIKHATA — ROYAL FLORAL SIDEBAR
+========================================== */
+
+#sidebar {
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 15% 15%, rgba(183, 104, 132, .22), transparent 35%),
+        radial-gradient(ellipse at 90% 55%, rgba(143, 75, 103, .22), transparent 38%),
+        linear-gradient(160deg, #48283d, #321d2d 72%, #261725);
+}
+
+/* Large floral arrangement at the top */
+#sidebar::before {
+    content: "✿  ❀  ✿";
+    position: absolute;
+    top: 85px;
+    right: 5px;
+    width: 100%;
+    text-align: right;
+    font-size: 39px;
+    letter-spacing: 5px;
+    line-height: 1.5;
+    color: rgba(222, 157, 178, .42);
+    text-shadow: 0 0 16px rgba(196, 126, 151, .18);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Floral arrangement at the bottom */
+#sidebar::after {
+    content: "❀  ✿  ❀\A  ✾  ❀  ✾";
+    white-space: pre;
+    position: absolute;
+    bottom: 22px;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    font-size: 37px;
+    letter-spacing: 8px;
+    line-height: 1.8;
+    color: rgba(220, 151, 174, .38);
+    text-shadow: 0 0 18px rgba(196, 126, 151, .2);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Keep navigation and sidebar content above flowers */
+#sidebar > * {
+    position: relative;
+    z-index: 1;
+}
+
+/* Decorative floral accents between navigation items */
+#sidebar .nav-item {
+    position: relative;
+    transition: all .25s ease;
+}
+
+#sidebar .nav-item:nth-child(3n)::after {
+    content: "✿";
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14px;
+    color: rgba(224, 165, 184, .55);
+    pointer-events: none;
+}
+
+/* Elegant rose-gold hover */
+#sidebar .nav-item:hover {
+    background: rgba(190, 119, 148, .19);
+    border-color: rgba(222, 164, 183, .22);
+}
+
+/* Active navigation glow */
+#sidebar .nav-item.active {
+    background: linear-gradient(
+        100deg,
+        rgba(190, 119, 148, .30),
+        rgba(116, 57, 82, .32)
+    );
+    box-shadow: inset 3px 0 #d5a0b1;
+}
+
+/* Subtle floral divider */
+#sidebar .sidebar-header {
+    position: relative;
+}
+
+#sidebar .sidebar-header::after {
+    content: "✿  ·  ❀  ·  ✿";
+    display: block;
+    margin-top: 12px;
+    text-align: center;
+    font-size: 17px;
+    letter-spacing: 5px;
+    color: rgba(224, 165, 184, .55);
+    pointer-events: none;
+}
+
+/* Mobile sidebar */
+@media (max-width: 760px) {
+    #sidebar::before {
+        font-size: 29px;
+    }
+
+    #sidebar::after {
+        font-size: 29px;
+    }
 }

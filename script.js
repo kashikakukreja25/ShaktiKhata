@@ -9,8 +9,13 @@ let transactions = [];
 let currentUser = null;
 let currentBusinessId = null;
 let editingTransactionId = null;
+let partners = [];
+let partnerShares = [];
+let editingPartnerId = null;
 
-const $ = (id) => document.getElementById(id);
+function $(id) {
+    return document.getElementById(id);
+}
 
 const money = (value) =>
     new Intl.NumberFormat("en-IN", {
@@ -117,9 +122,185 @@ async function loadSupabaseTransactions() {
     }));
 
     renderDashboard();
+    renderAIAdvisor();
 
     return true;
 }
+// ==========================================
+// PARTNERS - LOAD FROM SUPABASE
+// ==========================================
+
+async function loadSupabasePartners() {
+    if (!currentBusinessId) return false;
+
+    const { data: partnerData, error: partnerError } = await supabase
+        .from("partners")
+        .select("*")
+        .eq("business_id", currentBusinessId)
+        .order("created_at", { ascending: true });
+
+    if (partnerError) {
+        console.error("Partners loading error:", partnerError);
+        showToast("Could not load partners.");
+        return false;
+    }
+
+    const { data: shareData, error: shareError } = await supabase
+        .from("partner_shares")
+        .select("*")
+        .eq("business_id", currentBusinessId);
+
+    if (shareError) {
+        console.error("Partner shares loading error:", shareError);
+        showToast("Could not load partner shares.");
+        return false;
+    }
+
+    partners = partnerData || [];
+partnerShares = shareData || [];
+
+renderPartnersPage();
+renderDashboardPartners();
+renderAIAdvisor();
+
+return true;
+}
+
+// ==========================================
+// PARTNERS - RENDER PAGE
+// ==========================================
+
+function renderPartnersPage() {
+    const list = $("partnersList");
+    if (!list) return;
+
+    const totalProfit = transactions.reduce((total, item) => {
+        if (item.type === "sale") return total + item.amount;
+        if (item.type === "expense") return total - item.amount;
+        return total;
+    }, 0);
+
+    const distributedShare = partnerShares.reduce(
+        (total, share) => total + Number(share.share_percentage || 0),
+        0
+    );
+
+    $("partnersTotalCount").textContent = partners.length;
+    $("partnersTotalProfit").textContent = money(totalProfit);
+    $("partnersDistributedShare").textContent =
+        `${distributedShare.toFixed(2)}%`;
+
+    if (partners.length === 0) {
+        list.innerHTML = `
+            <div class="empty-state">
+                No partners added yet. Add your first partner!
+            </div>
+        `;
+        return;
+    }
+
+    list.innerHTML = partners.map(partner => {
+        const share = partnerShares.find(
+            item => item.partner_id === partner.id
+        );
+
+        const percentage = Number(share?.share_percentage || 0);
+
+        const safeName = String(partner.name || "").replace(
+            /[&<>"']/g,
+            char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[char]
+        );
+
+        const safeContact = String(partner.contact || "").replace(
+            /[&<>"']/g,
+            char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[char]
+        );
+
+        return `
+            <div class="transaction-row">
+                <div>
+                    <strong>${safeName}</strong>
+                    <p>${safeContact || "No contact added"}</p>
+                </div>
+                <div>
+                    <strong>${percentage}%</strong>
+                    <p>Profit share</p>
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+function renderDashboardPartners() {
+    const list = $("dashboardPartnersList");
+    if (!list) return;
+
+    const profit = transactions.reduce((total, item) => {
+        if (item.type === "sale") return total + Number(item.amount || 0);
+        if (item.type === "expense") return total - Number(item.amount || 0);
+        return total;
+    }, 0);
+
+    $("shareTotal").textContent = money(Math.max(0, profit));
+
+    if (!partners.length) {
+        list.innerHTML = `
+            <div class="empty-state">
+                No partners added yet.
+            </div>
+        `;
+        return;
+    }
+
+    list.innerHTML = partners.map((partner, index) => {
+        const share = partnerShares.find(
+            item => item.partner_id === partner.id
+        );
+
+        const percentage = Number(share?.share_percentage || 0);
+        const amount = Math.max(0, profit) * percentage / 100;
+
+        const safeName = String(partner.name || "").replace(
+            /[&<>"']/g,
+            char => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[char]
+        );
+
+        return `
+            <div class="partner-row">
+                <div class="partner-person">
+                    <span class="partner-avatar">
+                        ${index + 1}
+                    </span>
+                    <span>
+                        <strong>${safeName}</strong>
+                        <small>${percentage}% share</small>
+                    </span>
+                </div>
+                <strong>${money(amount)}</strong>
+            </div>
+        `;
+    }).join("");
+}
+
+
 
 
 // ==========================================
@@ -197,9 +378,6 @@ function renderDashboard() {
 
     $("shareTotal").textContent = money(Math.max(0, profit));
 
-    $("partnerOne").textContent = money(Math.max(0, profit) * 0.5);
-    $("partnerTwo").textContent = money(Math.max(0, profit) * 0.3);
-    $("partnerThree").textContent = money(Math.max(0, profit) * 0.2);
 
     const total = sum.sale + sum.expense + sum.investment;
 
@@ -402,6 +580,198 @@ function renderExpensesPage() {
 
     $("expensesEmpty").style.display =
         expensesCount ? "none" : "block";
+}
+
+// ==========================================
+// AI BUSINESS ADVISOR - LIVE BUSINESS DATA
+// ==========================================
+
+function renderAIAdvisor() {
+
+    // 1. CUSTOMER NAME
+    const nameElement = $("aiCustomerName");
+
+    if (nameElement && currentUser) {
+        const metadata = currentUser.user_metadata || {};
+
+        const customerName =
+            metadata.full_name ||
+            metadata.name ||
+            metadata.display_name ||
+            currentUser.email?.split("@")[0] ||
+            "there";
+
+        nameElement.textContent = customerName;
+    }
+
+    // 2. CALCULATE REAL FINANCIAL TOTALS
+    const sum = totals(transactions);
+    const profit = sum.sale - sum.expense;
+
+    if ($("aiSales")) {
+        $("aiSales").textContent = money(sum.sale);
+    }
+
+    if ($("aiExpenses")) {
+        $("aiExpenses").textContent = money(sum.expense);
+    }
+
+    if ($("aiProfit")) {
+        $("aiProfit").textContent = money(profit);
+    }
+
+    if ($("aiInvestment")) {
+        $("aiInvestment").textContent = money(sum.investment);
+    }
+
+    if ($("aiDistributionProfit")) {
+        $("aiDistributionProfit").textContent =
+            money(Math.max(0, profit));
+    }
+
+    // 3. PARTNER PROFIT SHARES
+    const partnerContainer = $("aiPartnerInsights");
+
+    if (partnerContainer) {
+
+        if (!partners.length) {
+            partnerContainer.innerHTML = `
+                <div class="ai-insight">
+                    <span class="ai-insight-icon">♧</span>
+                    <div>
+                        <strong>No partners added yet</strong>
+                        <p>Add partners to see their profit-sharing details.</p>
+                    </div>
+                </div>
+            `;
+        } else {
+
+            partnerContainer.innerHTML = partners.map(partner => {
+
+                const share = partnerShares.find(
+                    item => item.partner_id === partner.id
+                );
+
+                const percentage = Number(
+                    share?.share_percentage || 0
+                );
+
+                const amount =
+                    Math.max(0, profit) * percentage / 100;
+
+                return `
+                    <div class="ai-insight">
+                        <span class="ai-insight-icon">♧</span>
+                        <div>
+                            <strong>${escapeHtml(partner.name)}</strong>
+                            <p>${percentage}% profit share</p>
+                        </div>
+                        <strong>${money(amount)}</strong>
+                    </div>
+                `;
+            }).join("");
+        }
+    }
+
+    // 4. SMART FINANCIAL INSIGHTS
+    const insightsContainer = $("aiSmartInsights");
+
+    if (insightsContainer) {
+
+        const salesCount = transactions.filter(
+            t => t.type === "sale"
+        ).length;
+
+        const expenseCount = transactions.filter(
+            t => t.type === "expense"
+        ).length;
+
+        if (!transactions.length) {
+
+            insightsContainer.innerHTML = `
+                <div class="ai-insight">
+                    <span class="ai-insight-icon">✧</span>
+                    <div>
+                        <strong>Your business dashboard is ready</strong>
+                        <p>Add your first transaction to generate financial summaries.</p>
+                    </div>
+                </div>
+            `;
+
+        } else {
+
+            const profitMessage = profit > 0
+                ? `Your recorded sales exceed expenses by ${money(profit)}.`
+                : profit < 0
+                    ? `Your recorded expenses exceed sales by ${money(Math.abs(profit))}.`
+                    : "Your recorded sales and expenses are currently equal.";
+
+            insightsContainer.innerHTML = `
+                <div class="ai-insight">
+                    <span class="ai-insight-icon">₹</span>
+                    <div>
+                        <strong>Profit and loss snapshot</strong>
+                        <p>${profitMessage}</p>
+                    </div>
+                </div>
+
+                <div class="ai-insight">
+                    <span class="ai-insight-icon">↗</span>
+                    <div>
+                        <strong>Sales activity</strong>
+                        <p>You have recorded ${salesCount} sales transactions.</p>
+                    </div>
+                </div>
+
+                <div class="ai-insight">
+                    <span class="ai-insight-icon">↘</span>
+                    <div>
+                        <strong>Expense activity</strong>
+                        <p>You have recorded ${expenseCount} expense transactions.</p>
+                    </div>
+                </div>
+            `;
+        }
+    }
+}
+// 5. BUSINESS PERFORMANCE CHART
+const chartContainer = $("aiPerformanceChart");
+
+if (chartContainer) {
+    if (!transactions.length) {
+        chartContainer.innerHTML = `
+            <div class="ai-chart-empty">
+                Your performance chart will appear once you add transactions.
+            </div>`;
+    } else {
+        const sales = transactions
+            .filter(t => t.type === "sale")
+            .reduce((sum, t) => sum + Number(t.amount || 0), 0);
+
+        const expenses = transactions
+            .filter(t => t.type === "expense")
+            .reduce((sum, t) => sum + Number(t.amount || 0), 0);
+
+        const maxValue = Math.max(sales, expenses, 1);
+        const salesHeight = (sales / maxValue) * 100;
+        const expenseHeight = (expenses / maxValue) * 100;
+
+        chartContainer.innerHTML = `
+            <div class="ai-chart-bars">
+                <div class="ai-chart-column">
+                    <div class="ai-chart-value">${money(sales)}</div>
+                    <div class="ai-chart-bar sales-bar"
+                         style="height:${Math.max(salesHeight, 3)}%"></div>
+                    <span>Sales</span>
+                </div>
+                <div class="ai-chart-column">
+                    <div class="ai-chart-value">${money(expenses)}</div>
+                    <div class="ai-chart-bar expense-bar"
+                         style="height:${Math.max(expenseHeight, 3)}%"></div>
+                    <span>Expenses</span>
+                </div>
+            </div>`;
+    }
 }
 
 
@@ -776,6 +1146,7 @@ async function startApp() {
         if (!currentBusinessId || !currentUser) return;
 
         await loadSupabaseTransactions();
+        await loadSupabasePartners();
 
     } catch (error) {
         console.error("Application initialization error:", error);
@@ -852,6 +1223,116 @@ navLinks.forEach(link => {
         showPage(link.dataset.page);
     });
 });
+
+// ==========================================
+// PARTNERS - ADD PARTNER
+// ==========================================
+
+const partnerModal = $("partnerModal");
+const partnerForm = $("partnerForm");
+
+$("addPartnerBtn")?.addEventListener("click", () => {
+    editingPartnerId = null;
+
+    partnerForm?.reset();
+
+    $("partnerModalTitle").textContent = "Add New Partner";
+    partnerModal.hidden = false;
+});
+
+function closePartnerModal() {
+    partnerModal.hidden = true;
+    partnerForm?.reset();
+    editingPartnerId = null;
+}
+
+$("closePartnerModal")?.addEventListener("click", closePartnerModal);
+$("cancelPartnerBtn")?.addEventListener("click", closePartnerModal);
+
+partnerForm?.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const name = $("partnerName").value.trim();
+    const contact = $("partnerContact").value.trim();
+    const percentage = Number($("partnerPercentage").value);
+
+    if (!name) {
+        showToast("Please enter partner name.");
+        return;
+    }
+
+    if (
+        $("partnerPercentage").value.trim() === "" ||
+        !Number.isFinite(percentage) ||
+        percentage < 0 ||
+        percentage > 100
+    ) {
+        showToast("Enter a valid share between 0 and 100.");
+        return;
+    }
+
+    const existingShare = partnerShares.reduce(
+        (total, share) => total + Number(share.share_percentage || 0),
+        0
+    );
+
+    if (existingShare + percentage > 100) {
+        showToast("Combined partner shares cannot exceed 100%.");
+        return;
+    }
+
+    if (!currentBusinessId) {
+        showToast("Business workspace not connected.");
+        return;
+    }
+
+    const saveButton = partnerForm.querySelector(
+        'button[type="submit"]'
+    );
+
+    if (saveButton) saveButton.disabled = true;
+
+    try {
+        const { data: newPartner, error: partnerError } = await supabase
+            .from("partners")
+            .insert({
+                business_id: currentBusinessId,
+                name,
+                contact
+            })
+            .select()
+            .single();
+
+        if (partnerError) throw partnerError;
+
+        const { error: shareError } = await supabase
+            .from("partner_shares")
+            .upsert({
+                business_id: currentBusinessId,
+                partner_id: newPartner.id,
+                share_percentage: percentage
+            }, {
+                onConflict: "business_id,partner_id"
+            });
+
+        if (shareError) {
+            console.error("Partner share saving error:", shareError);
+            showToast("Partner added, but share could not be saved.");
+        } else {
+            showToast("Partner added successfully!");
+        }
+
+        closePartnerModal();
+        await loadSupabasePartners();
+
+    } catch (error) {
+        console.error("Partner saving error:", error);
+        showToast(error.message || "Could not save partner.");
+    } finally {
+        if (saveButton) saveButton.disabled = false;
+    }
+});
+
 // Transactions page - Add Transaction button
 
 const transactionsAddBtn = document.getElementById('transactionsAddBtn');
@@ -892,5 +1373,262 @@ if (expensesAddBtn) {
         $("transactionType").value = "expense";
         $("modalTitle").textContent = "Add Expense";
         $("transactionCategory").value = "Other";
+    });
+}
+// ==========================================
+// AI ADVISOR - QUICK ACTION BUTTONS
+// ==========================================
+
+const aiStartChat = $("aiStartChat");
+const aiChatPanel = $("aiChatPanel");
+const aiChatInput = $("aiChatInput");
+
+if (aiStartChat && aiChatPanel) {
+    aiStartChat.addEventListener("click", () => {
+        aiChatPanel.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        aiChatInput?.focus();
+    });
+}
+
+document.querySelectorAll("[data-ai-question]").forEach(button => {
+    button.addEventListener("click", () => {
+        if (!aiChatInput || !aiChatPanel) return;
+
+        aiChatInput.value = button.dataset.aiQuestion;
+
+        aiChatPanel.scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+        aiChatInput.focus();
+    });
+});
+// ==========================================
+// AI ADVISOR - CHAT PLACEHOLDER
+// ==========================================
+
+
+function getAIAdvisorResponse(question) {
+    const q = question.toLowerCase().trim();
+
+    const salesTransactions = transactions.filter(t => t.type === "sale");
+    const expenseTransactions = transactions.filter(t => t.type === "expense");
+    const investmentTransactions = transactions.filter(t => t.type === "investment");
+
+    const sales = salesTransactions.reduce((sum, t) => sum + Number(t.amount || 0), 0);
+    const expenses = expenseTransactions.reduce((sum, t) => sum + Number(t.amount || 0), 0);
+    const investments = investmentTransactions.reduce((sum, t) => sum + Number(t.amount || 0), 0);
+
+    const profit = sales - expenses;
+
+    // DATE-WISE ANALYSIS
+    const now = new Date();
+    let period = null;
+    let periodName = "";
+
+    if (/\btoday\b|\btonight\b/.test(q)) {
+        period = "today";
+        periodName = "today";
+    } else if (/\bthis month\b|\bcurrent month\b/.test(q)) {
+        period = "month";
+        periodName = "this month";
+    } else if (/\bthis year\b|\bcurrent year\b/.test(q)) {
+        period = "year";
+        periodName = "this year";
+    }
+
+    if (period) {
+        const filtered = transactions.filter(t => {
+            if (!t.date) return false;
+
+            // Database dates are YYYY-MM-DD.
+            const date = new Date(`${t.date}T00:00:00`);
+            if (Number.isNaN(date.getTime())) return false;
+
+            if (period === "today") {
+                return t.date === localDateString(now);
+            }
+
+            if (period === "month") {
+                return date.getMonth() === now.getMonth() &&
+                       date.getFullYear() === now.getFullYear();
+            }
+
+            return date.getFullYear() === now.getFullYear();
+        });
+
+        const periodSales = filtered
+            .filter(t => t.type === "sale")
+            .reduce((sum, t) => sum + Number(t.amount || 0), 0);
+
+        const periodExpenses = filtered
+            .filter(t => t.type === "expense")
+            .reduce((sum, t) => sum + Number(t.amount || 0), 0);
+
+        const periodInvestments = filtered
+            .filter(t => t.type === "investment")
+            .reduce((sum, t) => sum + Number(t.amount || 0), 0);
+
+        const periodProfit = periodSales - periodExpenses;
+
+        return `Your business performance for ${periodName}:
+
+Sales: ${money(periodSales)}
+Expenses: ${money(periodExpenses)}
+Calculated profit: ${money(periodProfit)}
+Investments: ${money(periodInvestments)}
+Total transactions: ${filtered.length}
+
+This report uses your recorded transactions for ${periodName}.`;
+    }
+
+    if (transactions.length === 0) {
+        return "I don't have any recorded transactions to analyse yet. Add transactions to get your business report.";
+    }
+
+    // SALES
+    if (/\bsales?\b|\brevenue\b/.test(q)) {
+        return `Your recorded sales total ${money(sales)} across ${salesTransactions.length} transactions.`;
+    }
+
+    // EXPENSES
+    if (/\bexpenses?\b|\bspending\b|\bcosts?\b/.test(q)) {
+        return `Your recorded expenses total ${money(expenses)} across ${expenseTransactions.length} transactions.`;
+    }
+
+    // PROFIT
+    if (/\bprofit\b|\bearnings?\b|\bperformance\b|\bperformed\b/.test(q)) {
+        return `Your business performance:
+
+Sales: ${money(sales)}
+Expenses: ${money(expenses)}
+Calculated profit: ${money(profit)}
+
+Profit here means recorded sales minus recorded expenses.`;
+    }
+
+    // INVESTMENTS
+    if (/\binvestments?\b/.test(q)) {
+        return `Your recorded business investments total ${money(investments)} across ${investmentTransactions.length} transactions.`;
+    }
+    // CATEGORY-WISE EXPENSE ANALYSIS
+if (
+    q.includes("category") ||
+    q.includes("breakdown") ||
+    q.includes("highest expense") ||
+    q.includes("spent on")
+) {
+    if (!expenseTransactions.length) {
+        return "No expense transactions are recorded yet.";
+    }
+
+    const categoryTotals = {};
+
+    expenseTransactions.forEach(t => {
+        const category = t.category || "Other";
+
+        categoryTotals[category] =
+            (categoryTotals[category] || 0) +
+            Number(t.amount || 0);
+    });
+
+    const sortedCategories = Object.entries(categoryTotals)
+        .sort((a, b) => b[1] - a[1]);
+
+    return `Your expense breakdown:
+
+${sortedCategories.map(([category, amount], index) =>
+    `${index + 1}. ${category}: ${money(amount)}`
+).join("\n")}
+
+Highest expense category: ${sortedCategories[0][0]}
+Total expenses: ${money(expenses)}`;
+}
+
+    // PARTNERS
+    if (/\bpartners?\b|\bshares?\b/.test(q)) {
+        if (!partners.length) {
+            return "You haven't added any business partners yet.";
+        }
+
+        return partners.map(partner => {
+            const share = partnerShares.find(
+                item => item.partner_id === partner.id
+            );
+
+            const percentage = Number(share?.share_percentage || 0);
+            const amount = Math.max(0, profit) * percentage / 100;
+
+            return `${partner.name}: ${percentage}% share, approximately ${money(amount)} based on current calculated profit.`;
+        }).join("\n");
+    }
+
+    // GENERAL BUSINESS OVERVIEW
+    if (/\bsummary\b|\boverview\b|\bbusiness\b|\bchart\b/.test(q)) {
+        return `Here is your business overview:
+
+Sales: ${money(sales)}
+Expenses: ${money(expenses)}
+Calculated profit: ${money(profit)}
+Investments: ${money(investments)}
+
+Total recorded transactions: ${transactions.length}`;
+    }
+
+    return `I can analyse your recorded business data.
+
+Try asking:
+• How did my business perform today?
+• What were my sales this month?
+• Summarise my expenses.
+• What is my current profit?
+• How much have I invested?
+• Give me my business overview.
+• Show my partner shares.`;
+}
+
+const aiChatForm = $("aiChatForm");
+if (aiChatInput) {
+    aiChatInput.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" && !event.shiftKey) {
+            event.preventDefault();
+            aiChatForm?.requestSubmit();
+        }
+    });
+}
+const aiChatMessages = $("aiChatMessages");
+const aiStatus = $("aiStatus");
+
+if (aiChatForm && aiChatMessages) {
+    aiChatForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+
+        const question = aiChatInput?.value.trim();
+        if (!question) return;
+
+        const userMessage = document.createElement("div");
+        userMessage.className = "ai-message user";
+        userMessage.textContent = question;
+        aiChatMessages.appendChild(userMessage);
+
+        const assistantMessage = document.createElement("div");
+        assistantMessage.className = "ai-message assistant";
+        assistantMessage.textContent =
+            assistantMessage.textContent = getAIAdvisorResponse(question);
+
+        aiChatMessages.appendChild(assistantMessage);
+
+        aiChatInput.value = "";
+        aiChatMessages.scrollTop = aiChatMessages.scrollHeight;
+
+        if (aiStatus) {
+            aiStatus.textContent =
+                "AI response service is awaiting configuration.";
+        }
     });
 }
